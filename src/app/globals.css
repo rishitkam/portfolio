@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+/*
+  Sticker-book: warm paper, loud candy colours, chunky borders and hard offset
+  shadows. Cards are opaque sheets, so the background can be as busy as it likes
+  without ever costing legibility.
+*/
+@theme {
+  --color-paper: #fffaf2;
+  --color-card: #ffffff;
+  --color-cream: #fff4e4;
+  --color-ink: #1a1033;
+  --color-ink-soft: #4f4368;
+  --color-ink-faint: #776a90;
+  --color-line: #1a1033;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+
+  --radius-card: 28px;
+
+  /* Hard offset shadow — the sticker/paper-cut signature. */
+  --pop: 0 4px 0 0 var(--color-line);
+  --pop-lg: 0 7px 0 0 var(--color-line);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    scroll-behavior: auto;
+    scroll-padding-top: 7rem;
+    /*
+      Cards enter rotated and scaled, which inflates their bounding boxes
+      before they animate in. `clip` contains that without creating a scroll
+      container, so sticky and fixed positioning still work.
+    */
+    overflow-x: clip;
+  }
+
+  body {
+    /* Transparent: the background layers sit at negative z-index and an opaque
+       body would paint straight over them. */
+    background-color: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #ffc531;
+    color: #1a1033;
+  }
+
+  :focus-visible {
+    outline: 3px solid #7c3aed;
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-variation-settings: "SOFT" 40, "WONK" 1;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+
+  /* The custom cursor is decorative; native focus rings stay authoritative. */
+  @media (hover: hover) and (pointer: fine) {
+    body[data-cursor="on"],
+    body[data-cursor="on"] a,
+    body[data-cursor="on"] button {
+      cursor: none;
+    }
+  }
+}
+
+@layer components {
+  /* The one surface primitive. Chunky outline + hard shadow = cut paper. */
+  .sheet {
+    background: var(--color-card);
+    border: 2.5px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--pop);
+  }
+
+  .sheet-tint {
+    background: var(--accent-soft, var(--color-cream));
+    border: 2.5px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--pop);
+  }
+
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 2px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-card);
+    padding: 0.38rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    box-shadow: 0 2.5px 0 0 var(--color-line);
+    white-space: nowrap;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .accent-text {
+    color: var(--accent-ink, #5b21b6);
+  }
+
+  /* Marker highlight behind a word. */
+  .marker {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .marker::before {
+    content: "";
+    position: absolute;
+    inset: 0.08em -0.12em 0.06em -0.14em;
+    background: var(--marker, #ffc531);
+    border-radius: 0.35em;
+    transform: rotate(-1.2deg);
+    z-index: -1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  /* Dotted paper, used on tinted sheets. */
+  .dots {
+    background-image: radial-gradient(
+      rgba(26, 16, 51, 0.14) 1.4px,
+      transparent 1.4px
+    );
+    background-size: 18px 18px;
+  }
+}
+
+/* ---- keyframes ------------------------------------------------------- */
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-14px) rotate(calc(var(--tilt, 0deg) + 3deg));
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+}
+
+.animate-bob {
+  animation: bob 7s ease-in-out infinite;
+}
+.animate-wiggle-slow {
+  animation: wiggle 4s ease-in-out infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+/* Squishes on press — every button gets this. */
+.squish {
+  transition:
+    transform 0.16s cubic-bezier(0.34, 1.6, 0.64, 1),
+    box-shadow 0.16s ease;
+}
+.squish:hover {
+  transform: translateY(-2px);
+}
+.squish:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 var(--color-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
