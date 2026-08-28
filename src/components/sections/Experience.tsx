@@ -151,7 +151,7 @@ export default function Experience() {
         <SectionHeader
           eyebrow="Work"
           emoji="💼"
-          title="One internship. Two platforms in production."
+          title="One internship. Two AI platforms built."
         />
         <Swirl
           className="absolute -top-4 right-0 hidden h-20 w-32 lg:block"

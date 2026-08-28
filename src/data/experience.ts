@@ -31,7 +31,7 @@ export const experience: Role[] = [
     parent: "HCL Group",
     period: "May — Jul 2026",
     place: "Delhi NCR",
-    blurb: "Built two AI platforms end to end. Shipped both to production.",
+    blurb: "Two AI platforms, built end to end. One shipped to production.",
     streams: [
       {
         emoji: "🧾",
@@ -48,11 +48,12 @@ export const experience: Role[] = [
       {
         emoji: "🔍",
         title: "Enterprise RAG platform",
-        summary: "Org-wide knowledge retrieval with real access control.",
+        summary:
+          "Org-wide knowledge retrieval with real access control. Backend finished; never got hooked up to Teams.",
         points: [
           "Ingestion, chunking, indexing, vector search",
           "User / department / org knowledge scopes with SSO",
-          "Fed context to Microsoft Copilot — big cost saving",
+          "Designed to feed Copilot context instead of running our own chat model",
         ],
         accent: "sky",
       },
