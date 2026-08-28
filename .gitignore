@@ -39,3 +39,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Personal source photo — only the generated cut-out ships
+/public/me/original.jpg
+
+# Abandoned Firebase hosting attempt
+/.firebase
+/.firebaserc
+/firebase.json
+
+# Local agent / editor config
+/.claude
+/AGENTS.md
+/CLAUDE.md
