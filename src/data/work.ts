@@ -316,7 +316,7 @@ export const bySlug = (slug: string) => work.find((w) => w.slug === slug);
 
 export const me = {
   name: "Rishit Kamboj",
-  title: "AI researcher who also builds projects",
+  title: "I research AI and ship it.",
   email: "kambojrishit@gmail.com",
   github: "https://github.com/rishitkam",
   linkedin: "https://www.linkedin.com/in/rishit-k-a89327270/",

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { me } from "@/data/work";
 
-export const alt = `${me.name}, ${me.title}`;
+export const alt = `${me.name}. ${me.title}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

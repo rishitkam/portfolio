@@ -8,7 +8,7 @@ const host = Host_Grotesk({ subsets: ["latin"], variable: "--font" });
 export const metadata: Metadata = {
   metadataBase: new URL("https://rishit-portfolio-jet.vercel.app"),
   title: { default: me.name, template: `%s · ${me.name}` },
-  description: `${me.title}. Shiv Nadar University.`,
+  description: `${me.title} Shiv Nadar University.`,
   openGraph: { title: me.name, description: me.title, type: "website" },
   twitter: { card: "summary_large_image" },
 };
