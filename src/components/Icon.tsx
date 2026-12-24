@@ -66,17 +66,6 @@ const ICONS: Record<string, { bg: string; art: ReactNode }> = {
     ),
   },
   dhvani: { bg: "#d8371f", art: <path d={DHA} fill="#fff" /> },
-  // Two orders, one knot.
-  orderknot: {
-    bg: "#c9e2ff",
-    art: (
-      <>
-        <rect x="17" y="34" width="42" height="32" rx="16" {...line("#0b57c2", 9)} />
-        <rect x="41" y="34" width="42" height="32" rx="16" {...line("#2f8bff", 9)} />
-        <path d="M59 50A16 16 0 0 1 43 66" {...line("#0b57c2", 9)} strokeLinecap="butt" />
-      </>
-    ),
-  },
   graphite: {
     bg: "#26282b",
     art: (

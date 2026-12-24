@@ -8,7 +8,8 @@ export type Work = {
   year: string;
   /** One sentence: what it is. */
   line: string;
-  body: string[];
+  /** Research pages only. Projects are written up in details.ts. */
+  body?: string[];
   results?: [string, string][];
   bars?: { title: string; unit: string; items: Bar[] };
   images?: { src: string; alt: string; w: number; h: number }[];
@@ -115,11 +116,6 @@ export const work: Work[] = [
     name: "Project Register",
     year: "2026",
     line: "Projects, budgets, invoices and purchase orders in one place, with an AI reader that never leaves the company network.",
-    body: [
-      "A consulting company typically keeps its projects in an old CRM and a set of Excel lists, and types in every purchase order by hand from a PDF. This app replaces that. It assigns project numbers, splits budgets across years, flags late invoices, and reads purchase orders with a small language model on the company’s own computer.",
-      "The model only copies values. Code checks each one against the PDF and a person confirms the order before it is saved. Six separate layers protect against prompt injection. One of them draws the page and removes any text a person could not see, which stops instructions hidden in white text.",
-      "I built it for the GIZ AI Innovation Challenge 2027. The companies and amounts in the screenshots are invented.",
-    ],
     results: [
       ["Fields read correctly on 15 unseen orders", "128 of 135"],
       ["Model", "4B, on a laptop"],
@@ -130,7 +126,6 @@ export const work: Work[] = [
       { src: "/img/register.webp", alt: "Project Register overview with overdue invoices and yearly budgets", w: 1600, h: 941 },
       { src: "/img/register-read.webp", alt: "A purchase order next to the values the model read from it", w: 1600, h: 1058 },
     ],
-    built: "Python, FastAPI, SQLite, Ollama, Qwen3, Docker",
     links: [{ label: "Code", href: "https://github.com/rishitkam/Self-Hosted-Project-Register-Local-PO-AI" }],
   },
   {
@@ -139,10 +134,6 @@ export const work: Work[] = [
     name: "Linden",
     year: "2026",
     line: "A voice receptionist for a doctor’s clinic. Call it, ask for a doctor, and book or cancel an appointment.",
-    body: [
-      "You call from the browser and talk to Asha. She checks the schedule, reads your phone number back to you, and books or cancels once you confirm. The clinic’s dashboard updates while the call is still going.",
-      "The voice runs on ElevenLabs for both speech to text and text to speech, with Pipecat handling the conversation. In an early live call the language model miscounted the digits of a phone number, so I moved the counting into code. The same goes for confirming the number and preventing double bookings.",
-    ],
     results: [
       ["Time to respond", "1.5 to 2 s"],
       ["Speech to text", "about 0.5 s"],
@@ -153,7 +144,6 @@ export const work: Work[] = [
       { src: "/img/linden.webp", alt: "Linden clinic dashboard with doctors, open slots and appointments", w: 1600, h: 900 },
       { src: "/img/linden-call.webp", alt: "A booking arriving on the dashboard during a call", w: 1600, h: 900 },
     ],
-    built: "Python, Pipecat, WebRTC, ElevenLabs, GPT-4.1 mini, FastAPI, SQLite, React, TypeScript",
     links: [{ label: "Code", href: "https://github.com/rishitkam/lindenclinic-voiceagent" }],
   },
   {
@@ -162,16 +152,11 @@ export const work: Work[] = [
     name: "PhoneSense",
     year: "2026",
     line: "A smartphone search engine that asks whether reviewer trust can hold up against fake reviews.",
-    body: [
-      "Type something like “phone under $300 with good battery and 5G” and get a ranked list. It covers 7,166 phones and 575,816 reviews, and combines keyword search, neural search and graph ranking.",
-      "I built the graph and trust side: PageRank over phones that share reviewers, a model of how reliable each reviewer is, and a simulator that attacks the rankings with fake reviews. Trust helped against small attacks. When fake bad reviews equal to 5% of a phone’s real ones were added, 91% of the targeted phones kept a better rank than with a plain average. Against large attacks, or attackers who first behave well to earn trust, the advantage went away.",
-    ],
     results: [
       ["Phones", "7,166"],
       ["Reviews", "575,816"],
       ["Best nDCG@10, keyword search with filters", "0.693"],
     ],
-    built: "Python, BM25, dense retrieval, PageRank, Streamlit",
     team: "With Dhrithi Shashibushan and Palleti Viraja",
     links: [{ label: "Code", href: "https://github.com/Dhrithi-sh/PhoneSense" }],
   },
@@ -181,36 +166,14 @@ export const work: Work[] = [
     name: "Dhvani",
     year: "2026",
     line: "A search engine for Hindi news that works in Hindi, Hinglish or English, however you spell it.",
-    body: [
-      "One person types भूकंप के झटके, another types bhukamp ke jhatke, and a third types earthquake tremors. They want the same articles, and most search engines treat them as three different searches. Dhvani, Hindi for sound, matches words by how they sound and translates English with a dictionary it learned from its own news corpus.",
-      "We crawled the 5,000 articles ourselves from five national newspapers and labelled 1,245 results by hand to measure it. I worked on ranking, translation, evaluation and the app.",
-    ],
     results: [
       ["Articles", "5,000"],
       ["Precision at 10 with BM25", "0.677"],
       ["English queries, before and after learned translation", "0.49 to 0.58"],
       ["MAP, before and after learning to rank", "0.69 to 0.81"],
     ],
-    built: "Python, BM25, e5 embeddings, learning to rank, Streamlit",
     team: "With Dhrithi Shashibushan, Palleti Viraja and Riya",
     links: [{ label: "Code", href: "https://github.com/InformationRetrieval-Mid/Dhvani-lingual" }],
-  },
-  {
-    slug: "orderknot",
-    kind: "project",
-    name: "OrderKnot",
-    year: "2026",
-    line: "Students on campus combine their delivery orders to reach the free-delivery minimum together.",
-    body: [
-      "You post what is in your cart and how much more you need. OrderKnot finds someone whose order fits yours, on Blinkit, Zomato or Swiggy, so neither of you pays for filler items.",
-      "Orders appear live, expire on their own, and only show contact details once someone joins. Sign-in is limited to university accounts, and the database enforces that as well as the interface.",
-    ],
-    images: [{ src: "/img/orderknot.webp", alt: "OrderKnot, split the delivery on campus", w: 1200, h: 630 }],
-    built: "JavaScript, Firebase, Firestore, installable web app",
-    links: [
-      { label: "Open the app", href: "https://orderknot-snu.web.app/" },
-      { label: "Code", href: "https://github.com/rishitkam/orderup-snu" },
-    ],
   },
   {
     slug: "graphite",
@@ -218,10 +181,6 @@ export const work: Work[] = [
     name: "Graphite",
     year: "2026",
     line: "An agent that investigates bank fraud by following connections in a graph.",
-    body: [
-      "Graphite takes an alert, explores the cards, devices and past cases around it, and proposes what the bank should do. A fixed set of policy rules makes the final decision, so nothing written inside a transaction can talk the model into moving money.",
-      "I spent much of the work on testing it fairly. The obvious way to evaluate this data leaks the answer in several places, and I closed each one. With the leaks closed, searching past case notes scored below chance, while the agent reached 75.6%. The strongest result came from graph memory with no language model at all, at 85.7%.",
-    ],
     bars: {
       title: "Accuracy on 168 held-out cases",
       unit: "%",
@@ -233,7 +192,6 @@ export const work: Work[] = [
       ],
     },
     images: [{ src: "/img/graphite.webp", alt: "A closed Graphite case with the evidence graph and the verdict", w: 1600, h: 900 }],
-    built: "Python, TigerGraph, GSQL, gpt-oss-120b, FastAPI",
     links: [{ label: "Code", href: "https://github.com/rishitkam/graphite" }],
   },
   {
@@ -242,10 +200,6 @@ export const work: Work[] = [
     name: "Cyclops",
     year: "2026",
     line: "Network threat detection for places where you can only see one side of the conversation.",
-    body: [
-      "Some critical networks are monitored through a data diode, hardware that copies traffic one way and allows nothing back. Most detectors quietly assume they can see both directions. Cyclops estimates the missing half from clues in the half it can see, and says how certain it is.",
-      "We built it for Smart India Hackathon 2026. It detected the threat in all eight real attack captures we tried, including a Cobalt Strike beacon.",
-    ],
     results: [
       ["Real attack captures detected", "8 of 8"],
       ["Macro F1 on simulated traffic", "0.967"],
@@ -253,7 +207,6 @@ export const work: Work[] = [
       ["AUC for generated domain names", "0.970"],
     ],
     images: [{ src: "/img/cyclops.webp", alt: "Cyclops monitoring console with observed and inferred traffic", w: 1600, h: 1000 }],
-    built: "Python, NumPy, FastAPI, Docker",
     team: "Team project",
     links: [{ label: "Code", href: "https://github.com/Pranav4012/-CYCLOPS" }],
   },
@@ -263,16 +216,11 @@ export const work: Work[] = [
     name: "Alma",
     year: "2026",
     line: "Say what you want to learn and how many hours a week you have. It returns a route through real courses.",
-    body: [
-      "A language model asked for a study plan will invent courses and put them in the wrong order. In Alma the model only reads what you wrote and explains the result. The plan itself comes from a prerequisite graph of 91 skills and an optimiser choosing from 1,214 real courses.",
-      "That makes the plan repeatable, and it cannot recommend a course that does not exist. If your deadline is not realistic, it shows you the arithmetic.",
-    ],
     results: [
       ["Courses", "1,214"],
       ["Prerequisite violations across 54 test cases", "0"],
       ["Study time against the theoretical best, median", "1.25×"],
     ],
-    built: "Python, FastAPI, Next.js, greedy set cover",
     team: "Team project",
     links: [{ label: "Code", href: "https://github.com/rishitkam/Learning-Path-FInder" }],
   },
@@ -282,10 +230,6 @@ export const work: Work[] = [
     name: "Invoice AI",
     year: "2026",
     line: "Reads Indian GST invoices on local 7B models, so confidential financial data never goes to a cloud language model.",
-    body: [
-      "I built this during my internship at Shiv Nadar Foundation. It extracts 12 fields from each invoice. The cheap and certain methods go first: signed QR codes, the text in the PDF, and checksum rules. A local language model handles what is left, and heavier tools are used only when a field is still unresolved.",
-      "Every value is checked against the document and marked as verified, unverified, rejected, absent or unavailable, so a value the document does not support is flagged. Accuracy started at 27.7% and finished at 95.0%.",
-    ],
     bars: {
       title: "Field accuracy on the same 20 invoices",
       unit: "%",
@@ -296,7 +240,6 @@ export const work: Work[] = [
         { label: "First version", value: 27.7 },
       ],
     },
-    built: "Qwen 2.5 7B, Qwen 2.5-VL, Ollama, FastAPI, PyMuPDF, Azure Document Intelligence",
     team: "Shiv Nadar Foundation. The code is private.",
     links: [],
   },
@@ -306,11 +249,6 @@ export const work: Work[] = [
     name: "Enterprise RAG",
     year: "2026",
     line: "Search across an organisation’s documents that only returns what you are allowed to read.",
-    body: [
-      "The second system from my internship at Shiv Nadar Foundation. It takes in documents, indexes them, and searches by meaning. People sign in with their work account, and access by person, department and organisation is checked at the moment of retrieval.",
-      "The back end was finished. It was not connected to Microsoft Teams before the internship ended, so it was never deployed.",
-    ],
-    built: "FastAPI, vector search, single sign-on",
     team: "Shiv Nadar Foundation. The code is private.",
     links: [],
   },
@@ -320,12 +258,7 @@ export const work: Work[] = [
     name: "SHL Recommender",
     year: "2026",
     line: "Recruiters describe a role in conversation and get a shortlist of real assessments.",
-    body: [
-      "It asks a question or two when the request is vague, then recommends between one and ten tests from a catalogue of 377. Search combines meaning and keywords, and a second model reorders the results.",
-      "Every recommendation is checked against the catalogue in code before it is returned, so it cannot suggest a test that does not exist.",
-    ],
     results: [["Assessments in the catalogue", "377"]],
-    built: "Python, FastAPI, sentence-transformers, Docker",
     links: [{ label: "Code", href: "https://github.com/rishitkam/shl-rishit" }],
   },
   {
@@ -333,12 +266,7 @@ export const work: Work[] = [
     kind: "project",
     name: "Power Grid Manager",
     year: "2026",
-    line: "When a grid runs short, it proposes three ways to cut power and asks an operator to approve the risky ones.",
-    body: [
-      "During a heatwave or a disaster, demand can exceed supply and someone has to decide where the power goes off. Four agents assess the grid, demand and disaster risk. An optimiser then produces three plans: the least disruption, industry first, or rotating across homes. Critical infrastructure stays on.",
-      "When the risk is high, it waits for an operator to decide. Every decision is recorded, and a plan is ready in under five seconds.",
-    ],
-    built: "Python, FastAPI, LangGraph, OR-Tools, scikit-learn, MongoDB, React",
+    line: "When a grid runs short, it works out three ways to cut power and waits for an operator to choose.",
     team: "Team project",
     links: [{ label: "Code", href: "https://github.com/Lowkirkinuely/smart-grid-system" }],
   },
@@ -348,11 +276,6 @@ export const work: Work[] = [
     name: "Deadlock GNN",
     year: "2026",
     line: "A graph neural network that recognises when processes in an operating system are stuck waiting on each other.",
-    body: [
-      "Processes and the resources they hold or request form a graph. The project generates these graphs, labels them with the classical algorithms, and trains a relational graph network to recognise deadlock.",
-      "The network’s answer is then combined with the classical check. The code also includes a Shapley value method for estimating which processes drove a prediction.",
-    ],
-    built: "Python, PyTorch Geometric, Streamlit",
     links: [{ label: "Code", href: "https://github.com/rishitkam/DeadlockPredictionUsingGNN" }],
   },
   {
@@ -361,11 +284,6 @@ export const work: Work[] = [
     name: "Synapse",
     year: "2026",
     line: "A second brain. Every note becomes a point in a graph, linked to the notes it relates to.",
-    body: [
-      "Write a note, press Analyze, and Synapse pulls out its concepts, summarises it, and finds which of your other notes it connects to. You can explore the result as a map, or ask questions and get answers drawn from everything you have written.",
-      "Weak links are dropped, so the map shows real relationships and not just shared words.",
-    ],
-    built: "Python, Flask, SQLite, React, D3, Claude API",
     links: [{ label: "Code", href: "https://github.com/rishitkam/Dependency-Graph-Productivity-Engine" }],
   },
   {
@@ -374,11 +292,6 @@ export const work: Work[] = [
     name: "Policy Analyzer",
     year: "2025",
     line: "Reads a privacy policy and tells you what you are agreeing to.",
-    body: [
-      "Paste in a policy or upload the PDF. Four agents work at the same time on data collection, risk, compliance and the company’s reputation, and return one short report in plain language.",
-      "You can then ask follow-up questions, which it answers from the document or from a web search.",
-    ],
-    built: "Python, LangGraph, FAISS, Gradio",
     links: [
       { label: "Code", href: "https://github.com/rishitkam/capstone-project" },
       {
@@ -393,11 +306,6 @@ export const work: Work[] = [
     name: "Clothing Search",
     year: "2026",
     line: "A small search engine for clothes, written from scratch in Python.",
-    body: [
-      "It ranks 100 product descriptions by relevance and supports exact phrases and words that appear near each other. A third mode combines the two, so a search for cotton shirt puts shirts above T-shirts.",
-      "I wrote the positional index, the phrase and proximity search, and the combined ranking.",
-    ],
-    built: "Python",
     team: "With Palleti Viraja",
     links: [{ label: "Code", href: "https://github.com/Information-Retrieveal/Clothing-Search-Engine" }],
   },

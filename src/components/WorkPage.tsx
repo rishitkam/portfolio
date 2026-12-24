@@ -1,16 +1,14 @@
 import Image from "next/image";
-import Link from "next/link";
-import { hrefFor, work, type Work } from "@/data/work";
+import type { Work } from "@/data/work";
+import Bars from "./Bars";
 import Detection from "./Detection";
 import FlightPath from "./FlightPath";
 import Fleet from "./Fleet";
 import Header from "./Header";
 import Icon from "./Icon";
+import Near from "./Near";
 
 export default function WorkPage({ w }: { w: Work }) {
-  const at = work.indexOf(w);
-  const near = [work[(at + work.length - 1) % work.length], work[(at + 1) % work.length]];
-  const max = w.bars ? Math.max(...w.bars.items.map((b) => b.value)) : 0;
   const [first, ...rest] = w.images ?? [];
 
   return (
@@ -40,7 +38,7 @@ export default function WorkPage({ w }: { w: Work }) {
 
         <div className="work-body">
           <div className="prose">
-            {w.body.map((p) => (
+            {w.body?.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
             ))}
           </div>
@@ -72,25 +70,7 @@ export default function WorkPage({ w }: { w: Work }) {
           </dl>
         </div>
 
-        {w.bars && (
-          <figure className="bars">
-            <figcaption>{w.bars.title}</figcaption>
-            <ul>
-              {w.bars.items.map((b) => (
-                <li key={b.label} className={b.ours ? "ours" : undefined}>
-                  <span>{b.label}</span>
-                  <span className="track">
-                    <span style={{ width: `${(b.value / max) * 100}%` }} />
-                  </span>
-                  <span className="val">
-                    {b.value.toFixed(1)}
-                    {w.bars!.unit}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </figure>
-        )}
+        {w.bars && <Bars bars={w.bars} />}
 
         {w.slug === "foa" && <Detection />}
 
@@ -131,17 +111,7 @@ export default function WorkPage({ w }: { w: Work }) {
           />
         ))}
 
-        <nav className="near" aria-label="More projects">
-          {near.map((n) => (
-            <Link key={n.slug} href={hrefFor(n)}>
-              <Icon slug={n.slug} />
-              {n.name}
-            </Link>
-          ))}
-          <Link href="/projects" className="near-all">
-            All projects
-          </Link>
-        </nav>
+        <Near w={w} />
       </main>
     </>
   );

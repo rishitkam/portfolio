@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import WorkPage from "@/components/WorkPage";
+import ProjectPage from "@/components/ProjectPage";
 import { bySlug, work } from "@/data/work";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,5 +17,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const w = bySlug((await params).slug);
   if (!w) notFound();
-  return <WorkPage w={w} />;
+  return <ProjectPage w={w} />;
 }

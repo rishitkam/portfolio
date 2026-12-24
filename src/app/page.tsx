@@ -8,7 +8,7 @@ import { bySlug, hrefFor, me, work } from "@/data/work";
 
 const foa = bySlug("foa")!;
 const uav = bySlug("uav-oran")!;
-const recent = ["project-register", "linden", "orderknot", "graphite"].map((s) => bySlug(s)!);
+const recent = ["project-register", "linden", "graphite", "cyclops"].map((s) => bySlug(s)!);
 
 export default function Home() {
   return (

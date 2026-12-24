@@ -1,6 +1,6 @@
 # Rishit Kamboj, portfolio
 
-Next.js site. All text and links live in `src/data/work.ts`; each project's icon is in `src/components/Icon.tsx`.
+Next.js site. Names and links live in `src/data/work.ts`, the technical write-ups in `src/data/details.ts`; each project's icon is in `src/components/Icon.tsx`.
 
 ```bash
 npm install
@@ -14,4 +14,4 @@ npm run build
 
 Your photo: save it as `public/me.png` and it replaces the placeholder on `/about`.
 
-To add a project: add an entry to `work.ts` and an icon with the same slug.
+To add a project: add an entry to `work.ts`, a write-up to `details.ts` and an icon, all with the same slug.
