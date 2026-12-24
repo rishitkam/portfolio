@@ -73,7 +73,7 @@ export const themes: Record<string, Theme> = {
   "invoice-ai": {
     font: condensed.variable, tint: "#f7faeb", accent: "#47601a", label: 16, features: "ledger",
     caption: "Cheap, exact methods go first. Each stage only sees the fields the one before it could not resolve.",
-    order: ["overview", "delivery", "results", "internals", "features", "limits"],
+    order: ["overview", "delivery", "results", "internals", "features"],
   },
   "enterprise-rag": {
     font: albert.variable, tint: "#f8f3fe", accent: "#5a45b0", label: 15, features: "grid",

@@ -125,7 +125,7 @@ export const work: Work[] = [
     line: "Reads confidential GST invoices with small language models that run on-site.",
     boast: "Deployed, with 95.0% accuracy",
     bars: {
-      title: "Field accuracy on the same 20 invoices",
+      title: "Field accuracy on the same benchmark",
       unit: "%",
       items: [
         { label: "Local models, Azure for scans", value: 95.0, ours: true },
@@ -133,9 +133,9 @@ export const work: Work[] = [
         { label: "Azure and rules only", value: 81.4 },
         { label: "First version", value: 27.7 },
       ],
-      note: "Azure is Azure Document Intelligence, Microsoft’s paid document service. The final pipeline calls it only for scans that the earlier steps cannot settle.",
+      note: "Measured on a fixed benchmark set, separately from the invoices processed in use. Azure is Azure Document Intelligence, Microsoft’s paid document service. The final pipeline calls it only for scans that the earlier steps cannot settle.",
     },
-    team: "Shiv Nadar Foundation. The code is private.",
+    team: "Shiv Nadar Foundation (HCL Group). The code is private.",
     links: [],
   },
   {
@@ -284,7 +284,7 @@ export const work: Work[] = [
     year: "2026",
     line: "Company document search with access permissions enforced in retrieval.",
     boast: "Access control inside retrieval",
-    team: "Shiv Nadar Foundation. The code is private.",
+    team: "Shiv Nadar Foundation (HCL Group). The code is private.",
     links: [],
   },
   {

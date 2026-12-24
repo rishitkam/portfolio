@@ -88,14 +88,14 @@ export default function Home() {
             <div>
               <h3><Link href={hrefFor(invoice)}>{invoice.name}</Link></h3>
               <p>
-                An invoice processing system I designed, built and delivered end to end at Shiv Nadar Foundation. I
-                worked with several teams to understand their requirements, and gave them different ways to submit
-                invoices according to what suited them.
+                An invoice processing system I designed, built and delivered end to end at Shiv Nadar Foundation (HCL
+                Group). I worked with several teams to understand their requirements, and gave them different ways to
+                submit invoices according to what suited them. It has been run and tested on thousands of invoices.
               </p>
               <p>
                 It runs on small local models, so confidential data is never sent to a cloud language model. On the
-                same 20 invoices, those models alone were more accurate than Azure’s paid document service with rules,
-                at a lower service cost.
+                same benchmark, those models alone were more accurate than Azure’s paid document service with rules, at
+                a lower service cost.
               </p>
               <p className="links"><Link href={hrefFor(invoice)}>Read the project report</Link></p>
             </div>

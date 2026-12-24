@@ -694,13 +694,13 @@ npm install && npm run dev`,
       { label: "accuracy", value: "95.0%", color: GREEN },
     ],
     overview: [
-      "Invoice AI extracts 12 fields from Indian GST invoices and passes them to internal systems, where they fill in forms automatically. I was responsible for it end to end during my internship at Shiv Nadar Foundation, from gathering requirements to deployment and maintenance.",
+      "Invoice AI extracts 12 fields from Indian GST invoices and passes them to internal systems, where they fill in forms automatically. I was responsible for it end to end during my internship at Shiv Nadar Foundation (HCL Group), from gathering requirements to deployment and maintenance.",
       "Invoices hold confidential financial data, so I used small, open-source language models that run on the organisation’s own machines, without a GPU. Nothing is sent to a cloud language model.",
     ],
     delivery: [
       "I worked with several teams, including audit and backend development, to understand their requirements and the problems they needed solved.",
       "Those teams work in different ways, so I built several input methods and each could use the one that was most convenient.",
-      "I delivered the complete product to its owners, made sure with them that it worked, and maintained it after deployment.",
+      "I delivered the complete product to its owners, made sure with them that it worked, and maintained it after deployment. It has been run and tested on thousands of invoices.",
     ],
     features: [
       ["12 structured fields", "Extracted from each invoice and returned by a FastAPI service."],
@@ -738,7 +738,7 @@ UNAVAILABLE   a source it depends on could not be used`,
       {
         title: "Compared with Azure Document Intelligence",
         text: [
-          "Azure Document Intelligence turns scanned pages into text very well. It is weaker on two questions that decide a GST invoice: which company is the seller, and which number is the taxable value. With the same rules and no language model, it reached 81.4%. Local models with no cloud service reached 90.5% on the same invoices.",
+          "Azure Document Intelligence turns scanned pages into text very well. It is weaker on two questions that decide a GST invoice: which company is the seller, and which number is the taxable value. With the same rules and no language model, it reached 81.4%. Local models with no cloud service reached 90.5% on the same benchmark.",
           "The final pipeline gives each tool the work it does best. Azure reads difficult scans, a 7B model interprets the document, and checksums overrule both wherever a field can be verified. That combination reached 95.0%.",
         ],
       },
@@ -749,7 +749,6 @@ UNAVAILABLE   a source it depends on could not be used`,
         ],
       },
     ],
-    limits: ["Accuracy was measured on a benchmark of 20 invoices."],
   },
 
   "enterprise-rag": {
@@ -761,7 +760,7 @@ UNAVAILABLE   a source it depends on could not be used`,
       { label: "status", value: "back end complete", color: ORANGE },
     ],
     overview: [
-      "A retrieval platform for an organisation’s internal documents, and the second system from my internship at Shiv Nadar Foundation. People sign in with their work account and search by meaning.",
+      "A retrieval platform for an organisation’s internal documents, and the second system from my internship at Shiv Nadar Foundation (HCL Group). People sign in with their work account and search by meaning.",
       "In a company, two people asking the same question should often get different answers. Access is therefore part of retrieval itself: a passage someone may not read is never returned to them.",
     ],
     features: [

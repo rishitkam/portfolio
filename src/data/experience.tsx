@@ -3,7 +3,7 @@ import type { Entry } from "@/components/Entries";
 
 export const internship: Entry = {
   title: "AI Engineering Intern",
-  meta: "Shiv Nadar Foundation, May to July 2026",
+  meta: "Shiv Nadar Foundation (HCL Group), May to July 2026",
   text: (
     <>
       Owned <Link href="/projects/invoice-ai">Invoice AI</Link> end to end, from requirements gathered across several
