@@ -107,11 +107,6 @@ section > h2, .row { margin-bottom: 24px; }
 .card-fig img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 .card p { color: var(--soft); max-width: 52ch; margin-top: 4px; }
 
-.feature { --accent: #47601a; }
-.feature .study-fig { background: #f1f6dc; padding: clamp(20px, 3vw, 36px); }
-.feature .bars { margin-top: 0; }
-.feature .bars li { grid-template-columns: 170px 1fr 56px; gap: 16px; padding-block: 9px; }
-
 /* Experience, education and the rest: the heading sits beside its entries */
 .cvs { padding-block: clamp(24px, 3vw, 40px); }
 .cv { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 32px; align-items: first baseline; padding-block: 32px; }
@@ -239,7 +234,7 @@ body:has(.stage) .header { border-bottom: 1px solid var(--rule); }
   .tile { font-size: 12.500px; gap: 8px; }
   .tile .icon { width: 82px; }
   .tile span { max-width: 118px; }
-  .bars li, .feature .bars li { grid-template-columns: 1fr 56px; gap: 4px 16px; }
+  .bars li { grid-template-columns: 1fr 56px; gap: 4px 16px; }
   .bars .track { grid-column: 1 / -1; grid-row: 2; }
   .near-all { margin-left: 0; flex-basis: 100%; }
   h2, .doc-main section > h2 { font-size: 24px; }

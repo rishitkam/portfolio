@@ -19,7 +19,7 @@ const onest = Onest({ subsets: ["latin"], variable: "--display", preload: false 
 const publicSans = Public_Sans({ subsets: ["latin"], variable: "--display", preload: false });
 const jost = Jost({ subsets: ["latin"], variable: "--display", preload: false });
 
-export type SectionId = "overview" | "delivery" | "features" | "internals" | "results" | "screenshots" | "start" | "layout" | "limits";
+export type SectionId = "overview" | "features" | "internals" | "results" | "screenshots" | "start" | "layout" | "limits";
 
 export type Theme = {
   font: string;
@@ -73,7 +73,7 @@ export const themes: Record<string, Theme> = {
   "invoice-ai": {
     font: condensed.variable, tint: "#f7faeb", accent: "#47601a", label: 16, features: "ledger",
     caption: "Cheap, exact methods go first. Each stage only sees the fields the one before it could not resolve.",
-    order: ["overview", "delivery", "results", "internals", "features", "limits"],
+    order: ["overview", "results", "internals", "features", "limits"],
   },
   "enterprise-rag": {
     font: albert.variable, tint: "#f8f3fe", accent: "#5a45b0", label: 15, features: "grid",

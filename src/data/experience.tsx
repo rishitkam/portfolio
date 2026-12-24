@@ -6,8 +6,8 @@ export const internship: Entry = {
   meta: "Shiv Nadar Foundation, May to July 2026",
   text: (
     <>
-      Owned <Link href="/projects/invoice-ai">Invoice AI</Link> end to end, from requirements gathered across several
-      teams to the deployed product. Also built the back end of an{" "}
+      Built <Link href="/projects/invoice-ai">Invoice AI</Link>, which reads confidential invoices on local models and
+      went from 27.7% to 95.0% accuracy on a 20-invoice benchmark, and the back end of an{" "}
       <Link href="/projects/enterprise-rag">access-controlled document search</Link>.
     </>
   ),
