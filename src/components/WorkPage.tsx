@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { hrefFor, work, type Work } from "@/data/work";
+import Detection from "./Detection";
 import FlightPath from "./FlightPath";
+import Fleet from "./Fleet";
 import Header from "./Header";
 import Icon from "./Icon";
 
@@ -31,6 +33,7 @@ export default function WorkPage({ w }: { w: Work }) {
         </div>
 
         {w.slug === "uav-oran" && <FlightPath />}
+        {w.slug === "foa" && <Fleet />}
         {first && (
           <Image className="shot" src={first.src} alt={first.alt} width={first.w} height={first.h} sizes="(max-width: 1180px) 100vw, 1100px" priority />
         )}
@@ -48,6 +51,12 @@ export default function WorkPage({ w }: { w: Work }) {
                 <dd>{v}</dd>
               </div>
             ))}
+            {w.status && (
+              <div className="stack">
+                <dt>Status</dt>
+                <dd>{w.status}</dd>
+              </div>
+            )}
             {w.built && (
               <div className="stack">
                 <dt>Built with</dt>
@@ -81,6 +90,33 @@ export default function WorkPage({ w }: { w: Work }) {
               ))}
             </ul>
           </figure>
+        )}
+
+        {w.slug === "foa" && <Detection />}
+
+        {w.journey && (
+          <section className="journey">
+            <h2>How we got here</h2>
+            <ol>
+              {w.journey.map((s) => (
+                <li key={s.title}>
+                  <p className="when">{s.when}</p>
+                  <div>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {w.next && (
+          <section className="next">
+            <h2>What comes next</h2>
+            {w.next.map((p) => (
+              <p key={p.slice(0, 40)}>{p}</p>
+            ))}
+          </section>
         )}
 
         {rest.map((im) => (

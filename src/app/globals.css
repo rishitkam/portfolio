@@ -166,7 +166,7 @@ body:has(.toggle) .header { background: #fff; border-bottom: 1px solid var(--rul
 .work h1 { font-size: clamp(32px, 4.200vw, 52px); letter-spacing: -0.022em; line-height: 1.1; }
 .work-line { font-size: clamp(19px, 1.900vw, 23px); line-height: 1.45; color: var(--soft); max-width: 44ch; margin-top: 16px; }
 .work .links { margin-top: 24px; }
-.work .flight, .shot { margin-top: clamp(36px, 5vw, 60px); }
+.work .flight, .work .fleet, .shot { margin-top: clamp(36px, 5vw, 60px); }
 .shot { width: 100%; border: 1px solid var(--rule); border-radius: 10px; }
 .shot.tall { max-width: 340px; margin-inline: auto; border: 0; }
 .work-body { display: grid; grid-template-columns: minmax(0, 1.500fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); margin-top: clamp(36px, 5vw, 60px); align-items: start; }
@@ -211,4 +211,44 @@ body:has(.toggle) .header { background: #fff; border-bottom: 1px solid var(--rul
   .bars li { grid-template-columns: 1fr 56px; gap: 4px 16px; }
   .bars .track { grid-column: 1 / -1; grid-row: 2; }
   .near-all { margin-left: 0; }
+}
+
+/* FOA */
+.fleet { width: 100%; background: #eef2fc; border-radius: 10px; }
+.fleet .normal { fill: #9fb2de; }
+.fleet [data-attack] { fill: #d8371f; transition: fill 0.4s; }
+.fleet [data-attack="missed"] { fill: #e3aaa0; }
+.fleet .edge { fill: none; }
+.fleet .poison { fill: #f0a21a; }
+.fleet text { font-size: 28px; font-weight: 500; text-anchor: middle; fill: #5c6268; }
+.fleet [data-part="walked"] .edge { fill: rgb(92 98 104 / 0.07); stroke: #7d848a; stroke-width: 3; stroke-dasharray: 9 9; }
+.fleet [data-part="held"] .edge { fill: rgb(31 79 216 / 0.08); stroke: var(--blue); stroke-width: 6; }
+.fleet text.attack { fill: #c32f19; }
+.fleet [data-part="held"] text { fill: var(--blue); }
+
+.detection { margin-top: clamp(40px, 6vw, 72px); }
+.detection figcaption { font-weight: 500; margin-bottom: 28px; }
+.plot { position: relative; padding-right: 132px; }
+.plot svg { width: 100%; height: clamp(200px, 30vw, 360px); }
+.plot path { fill: none; stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.plot .gridline { stroke: var(--rule); stroke-width: 1; }
+.plot .kl { stroke: #8a9197; }
+.plot .auto { stroke: #d8371f; }
+.plot .frozen { stroke: #2f8f79; }
+.plot path.foa { stroke: var(--blue); stroke-width: 5; }
+.plot span { position: absolute; right: 0; width: 120px; translate: 0 -50%; font-size: 15px; color: var(--soft); }
+.plot span.foa { color: var(--blue); font-weight: 500; }
+.detection > p { color: var(--soft); max-width: 72ch; margin-top: 24px; font-size: 15px; }
+
+.journey ol { list-style: none; padding: 0; }
+.journey li { display: grid; grid-template-columns: 220px 1fr; gap: 8px 32px; padding-block: 24px; border-top: 1px solid var(--rule); }
+.journey p { max-width: 64ch; margin-top: 6px; }
+.journey .when { color: var(--soft); margin-top: 2px; }
+.work section { padding-block: clamp(56px, 8vw, 96px) 0; }
+.next p { max-width: 64ch; }
+@media (max-width: 800px) { .journey li { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .fleet text { font-size: 42px; }
+  .plot { padding-right: 104px; }
+  .plot span { width: 96px; font-size: 13px; }
 }

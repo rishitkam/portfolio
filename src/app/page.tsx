@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Fleet from "@/components/Fleet";
 import FlightPath from "@/components/FlightPath";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
@@ -32,15 +33,13 @@ export default function Home() {
         <section id="research">
           <h2>Research</h2>
           <article className="study">
-            <Link href={hrefFor(foa)} className="study-fig" tabIndex={-1} aria-hidden="true">
-              <Image src={foa.images![0].src} alt="" width={1280} height={708} sizes="(max-width: 900px) 100vw, 640px" />
-            </Link>
+            <div className="study-fig"><Fleet /></div>
             <div>
               <h3><Link href={hrefFor(foa)}>{foa.name}</Link></h3>
               <p>{foa.line}</p>
               <p>
-                Under strong drift, attackers got through in 1.9% of runs. The best other method that needs no labels
-                let through 8.3%.
+                In our hardest test, attackers beat the usual self-learning detector in 43% of runs. They beat FOA in
+                1.9%, the lowest of any method we tested that needs no labels. We are still developing it.
               </p>
               <p className="links">
                 {foa.links.slice(0, 2).map((l) => (

@@ -14,6 +14,9 @@ export type Work = {
   images?: { src: string; alt: string; w: number; h: number }[];
   built?: string;
   team?: string;
+  status?: string;
+  journey?: { when: string; title: string; text: string }[];
+  next?: string[];
   links: Link[];
 };
 
@@ -49,13 +52,36 @@ export const work: Work[] = [
       ["Cost on the ESP32 gateway, per device per 10 s cycle", "1.4 to 1.6 ms"],
       ["Labels needed", "None"],
     ],
-    images: [
+    status: "In active development",
+    journey: [
       {
-        src: "/img/foa-testbed.webp",
-        alt: "The FOA testbed: ESP boards wired on breadboards between two laptops",
-        w: 1280,
-        h: 708,
+        when: "September 2026",
+        title: "The question",
+        text: "We started with a topic, intrusion detection on small IoT devices, and read 28 papers. They pointed to one gap: a detector that keeps learning can be taught that an attack is normal.",
       },
+      {
+        when: "September 2026",
+        title: "First attempt",
+        text: "Our first method, Threat-Orthogonal Adaptation, refused to learn in the direction of a known attack. It was safe, but it had to know the attack in advance, which a real device never does. A version without that knowledge failed when the attack hid inside normal change.",
+      },
+      {
+        when: "October 2026",
+        title: "Asking the neighbours",
+        text: "The idea that worked was a second witness. If other devices see the same change, learn it. If only one does, ration it. That became Fleet-Orthogonal Adaptation, with a simulator, proofs and a first paper.",
+      },
+      {
+        when: "November 2026",
+        title: "Real boards broke it",
+        text: "On three ESP8266 boards, with no attacker present, the detectors shrank their idea of normal until almost everything raised an alarm. Thousands of simulated runs had missed it. We reproduced the fault in simulation and added a floor that normal can never shrink below.",
+      },
+      {
+        when: "December 2026",
+        title: "Version two",
+        text: "In the first version, a device that had been quiet for a long time built up room for an attacker to use. Version two ties that room to a slowly moving reference, so it never builds up. We moved the method to an ESP32 gateway, ran it with five boards, and compared it with defences published in 2024.",
+      },
+    ],
+    next: [
+      "We are taking FOA forward, and it is still under development. Next come longer runs on devices that have been learning for a long time, gateways that share what they see with each other, and faster recovery after a sudden change across the whole network.",
     ],
     built: "Python, C, ESP32, ESP8266",
     team: "With Farhan Naik, supervised by Dr. Karnish Nasrin Ahmed Tapadar, Shiv Nadar University",
