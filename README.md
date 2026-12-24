@@ -12,4 +12,6 @@ npm run build
 - `/projects` endless canvas of every project (drag, scroll or arrow keys), with a list view
 - `/projects/[slug]` and `/research/[slug]` one page each
 
+Your photo: save it as `public/me.png` and it replaces the placeholder on `/about`.
+
 To add a project: add an entry to `work.ts` and an icon with the same slug.

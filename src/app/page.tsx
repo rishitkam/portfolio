@@ -104,27 +104,16 @@ export default function Home() {
         </section>
 
         <section>
-          <h2>Education</h2>
+          <div className="row">
+            <h2>Education</h2>
+            <Link href="/about">About me</Link>
+          </div>
           <div className="entries">
             <div>
               <p className="when">2024 to 2028</p>
               <div>
-                <h3>B.Tech in Computer Science and Engineering, Shiv Nadar University</h3>
-                <p>CGPA 9.56 out of 10. Dean’s List three times.</p>
-              </div>
-            </div>
-            <div>
-              <p className="when">2024</p>
-              <div>
-                <h3>ISI Admission Test, all-India rank under 700</h3>
-                <p>Admitted to the Indian Statistical Institute, Kolkata for Statistical Data Science.</p>
-              </div>
-            </div>
-            <div>
-              <p className="when">2024</p>
-              <div>
-                <h3>Maharaja Sawai Man Singh Vidyalaya, Jaipur</h3>
-                <p>School topper in Class XII with 97.4%, and in Class X in 2022 with 98.6%.</p>
+                <h3>B.Tech in Computer Science and Engineering, minor in Mathematics</h3>
+                <p>Shiv Nadar University. CGPA 9.56 out of 10. Dean’s List three times.</p>
               </div>
             </div>
           </div>

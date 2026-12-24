@@ -33,14 +33,14 @@ ul { list-style: none; padding: 0; }
 .wrap { width: min(100%, calc(1180px + 2 * var(--gutter))); margin-inline: auto; padding-inline: var(--gutter); }
 
 /* Inline links */
-.entries p a, .links a, .row > a, .near-all {
+.entries p a, .prose a, .links a, .row > a, .near-all {
   text-decoration: underline;
   text-decoration-color: #b9bec3;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition: text-decoration-color 0.15s;
 }
-.entries p a:hover, .links a:hover, .row > a:hover, .near-all:hover { text-decoration-color: currentColor; }
+.entries p a:hover, .prose a:hover, .links a:hover, .row > a:hover, .near-all:hover { text-decoration-color: currentColor; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 
 /* Header */
@@ -203,7 +203,8 @@ body:has(.toggle) .header { background: #fff; border-bottom: 1px solid var(--rul
   .header { height: 60px; font-size: 15px; gap: 14px; }
   .header:has(.brand) nav a[href^="http"] { display: none; }
   .stage { inset: 60px 0 0; }
-  .toggle { top: 13px; left: 46%; font-size: 14px; padding: 5px 12px; }
+  .toggle { position: fixed; top: auto; bottom: 20px; left: auto; right: 20px; translate: none; }
+  .header:not(:has(.brand)) nav { gap: 11px; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .tile { font-size: 12.500px; gap: 8px; }
   .tile .icon { width: 82px; }
@@ -251,4 +252,17 @@ body:has(.toggle) .header { background: #fff; border-bottom: 1px solid var(--rul
   .fleet text { font-size: 42px; }
   .plot { padding-right: 104px; }
   .plot span { width: 96px; font-size: 13px; }
+}
+
+/* About */
+.about-head { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.portrait { position: relative; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #eef2fc; display: grid; place-items: center; }
+.portrait img { object-fit: cover; }
+.portrait span { font-size: 88px; font-weight: 500; letter-spacing: -0.03em; color: #9fb2de; }
+.about .prose { margin-top: 24px; }
+.about .facts { margin-top: 32px; border-bottom: 1px solid var(--rule); }
+.about .entries .when + p { color: var(--ink); margin-top: 2px; }
+@media (max-width: 800px) {
+  .about-head { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-width: 340px; width: 100%; }
 }
