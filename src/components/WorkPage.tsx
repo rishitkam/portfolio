@@ -81,9 +81,11 @@ export default function WorkPage({ w }: { w: Work }) {
           <section className="journey">
             <h2>How we got here</h2>
             <ol>
-              {w.journey.map((s) => (
+              {w.journey.map((s, i, all) => (
                 <li key={s.title}>
-                  <p className="when">{s.when}</p>
+                  <p className="when">
+                    <span className={s.when === all[i - 1]?.when ? "sr" : undefined}>{s.when}</span>
+                  </p>
                   <div>
                     <h3>{s.title}</h3>
                     <p>{s.text}</p>

@@ -292,7 +292,7 @@ export const work: Work[] = [
     name: "SHL Recommender",
     year: "2026",
     line: "Turns a hiring conversation into a shortlist of real tests.",
-    boast: "Hybrid search with neural reranking",
+    boast: "Searches 377 real assessments",
     results: [["Assessments in the catalogue", "377"]],
     links: [{ label: "Code", href: "https://github.com/rishitkam/shl-rishit" }],
   },

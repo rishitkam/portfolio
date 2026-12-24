@@ -11,10 +11,12 @@ export default function Projects() {
   const [list, setList] = useState(true);
   return (
     <main className={list ? "wrap" : "full"}>
-      <h1 className="sr">Projects</h1>
-      <button type="button" className="toggle" aria-label={list ? "View as canvas" : "View as list"} onClick={() => setList(!list)}>
-        {list ? "Canvas" : "List"}
-      </button>
+      <div className={list ? "index-head" : undefined}>
+        <h1 className={list ? undefined : "sr"}>Projects</h1>
+        <button type="button" className="toggle" aria-label={list ? "View as canvas" : "View as list"} onClick={() => setList(!list)}>
+          {list ? "Canvas" : "List"}
+        </button>
+      </div>
       {list ? (
         <Dock axis="y">
           <ul className="index">

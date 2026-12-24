@@ -2,15 +2,29 @@ import Image from "next/image";
 import Link from "next/link";
 import Fleet from "@/components/Fleet";
 import Dock from "@/components/Dock";
+import Entries, { type Entry } from "@/components/Entries";
 import Footer from "@/components/Footer";
 import FlightPath from "@/components/FlightPath";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
+import { internship } from "@/data/experience";
 import { bySlug, hrefFor, me, work } from "@/data/work";
 
 const foa = bySlug("foa")!;
 const uav = bySlug("uav-oran")!;
 const recent = ["project-register", "linden", "graphite", "cyclops"].map((s) => bySlug(s)!);
+
+const education: Entry[] = [
+  {
+    title: "B.Tech in Computer Science and Engineering, minor in Mathematics",
+    meta: "Shiv Nadar University, 2024 to 2028",
+    text: (
+      <>
+        CGPA 9.56 out of 10. Dean’s List three times and counting. More <Link href="/about">about me</Link>.
+      </>
+    ),
+  },
+];
 
 export default function Home() {
   return (
@@ -65,45 +79,10 @@ export default function Home() {
           </article>
         </section>
 
-        <section>
-          <h2>Experience</h2>
-          <div className="entries">
-            <div>
-              <p className="when">May to July 2026</p>
-              <div>
-                <h3>AI Engineering Intern, Shiv Nadar Foundation</h3>
-                <p>
-                  Built <Link href="/projects/invoice-ai">Invoice AI</Link>, which reads confidential invoices on local
-                  models and went from 27.7% to 95.0% accuracy on a 20-invoice benchmark, and the back end of an{" "}
-                  <Link href="/projects/enterprise-rag">access-controlled document search</Link>.
-                </p>
-              </div>
-            </div>
-            <div>
-              <p className="when">February 2026 to now</p>
-              <div>
-                <h3>Secretary, Food Affairs Committee, Shiv Nadar University</h3>
-                <p>Led reforms to campus dining.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <div className="row">
-            <h2>Education</h2>
-            <Link href="/about">About me</Link>
-          </div>
-          <div className="entries">
-            <div>
-              <p className="when">2024 to 2028</p>
-              <div>
-                <h3>B.Tech in Computer Science and Engineering, minor in Mathematics</h3>
-                <p>Shiv Nadar University. CGPA 9.56 out of 10. Dean’s List three times and counting.</p>
-              </div>
-            </div>
-          </div>
-        </section>
+        <div className="cvs">
+          <Entries title="Experience" items={[internship, { title: "Secretary, Food Affairs Committee", meta: "Shiv Nadar University, February 2026 to now" }]} />
+          <Entries title="Education" items={education} />
+        </div>
 
         <section>
           <div className="row">

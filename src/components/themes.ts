@@ -1,23 +1,23 @@
 import {
-  Archivo, Azeret_Mono, Barlow, IBM_Plex_Mono, IBM_Plex_Sans_Condensed, JetBrains_Mono, Onest, Martian_Mono,
-  Lexend, Red_Hat_Mono, Schibsted_Grotesk, Public_Sans, Space_Mono, Spline_Sans_Mono, Anek_Devanagari,
+  Albert_Sans, Anek_Devanagari, Archivo, Barlow, Chivo, Figtree, IBM_Plex_Sans_Condensed, Instrument_Sans,
+  JetBrains_Mono, Jost, Lexend, Martian_Mono, Onest, Public_Sans, Schibsted_Grotesk,
 } from "next/font/google";
 
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--display", preload: false });
-const spline = Spline_Sans_Mono({ subsets: ["latin"], variable: "--display", preload: false });
+const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--display", preload: false });
+const figtree = Figtree({ subsets: ["latin"], variable: "--display", preload: false });
 const archivo = Archivo({ subsets: ["latin"], variable: "--display", preload: false });
 const anek = Anek_Devanagari({ subsets: ["latin", "devanagari"], variable: "--display", preload: false });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--display", preload: false });
 const martian = Martian_Mono({ subsets: ["latin"], variable: "--display", preload: false });
 const lexend = Lexend({ subsets: ["latin"], variable: "--display", preload: false });
 const condensed = IBM_Plex_Sans_Condensed({ subsets: ["latin"], weight: ["400", "500"], variable: "--display", preload: false });
-const redhat = Red_Hat_Mono({ subsets: ["latin"], variable: "--display", preload: false });
+const albert = Albert_Sans({ subsets: ["latin"], variable: "--display", preload: false });
 const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--display", preload: false });
 const barlow = Barlow({ subsets: ["latin"], weight: ["400", "500"], variable: "--display", preload: false });
-const space = Space_Mono({ subsets: ["latin"], weight: "400", variable: "--display", preload: false });
+const chivo = Chivo({ subsets: ["latin"], variable: "--display", preload: false });
 const onest = Onest({ subsets: ["latin"], variable: "--display", preload: false });
 const publicSans = Public_Sans({ subsets: ["latin"], variable: "--display", preload: false });
-const azeret = Azeret_Mono({ subsets: ["latin"], variable: "--display", preload: false });
+const jost = Jost({ subsets: ["latin"], variable: "--display", preload: false });
 
 export type SectionId = "overview" | "features" | "internals" | "results" | "screenshots" | "start" | "layout" | "limits";
 
@@ -30,18 +30,18 @@ export type Theme = {
   label: number;
   /** What the diagram shows, in one sentence. */
   caption: string;
-  features: "grid" | "ledger" | "columns" | "glossary";
+  features: "grid" | "ledger" | "runin" | "glossary";
   order: SectionId[];
 };
 
 export const themes: Record<string, Theme> = {
   "project-register": {
-    font: plexMono.variable, tint: "#f1f7f8", accent: "#173f49", label: 14, features: "ledger",
+    font: instrument.variable, tint: "#f1f7f8", accent: "#173f49", label: 15, features: "ledger",
     caption: "What each layer between a purchase order and the database is there to stop.",
     order: ["overview", "internals", "results", "features", "screenshots", "start", "layout", "limits"],
   },
   linden: {
-    font: spline.variable, tint: "#f3f5fe", accent: "#4049b8", label: 14, features: "columns",
+    font: figtree.variable, tint: "#f3f5fe", accent: "#4049b8", label: 15, features: "runin",
     caption: "Where the time goes on a live call, from the caller’s last word to the reply.",
     order: ["overview", "features", "internals", "screenshots", "start", "layout", "limits"],
   },
@@ -61,7 +61,7 @@ export const themes: Record<string, Theme> = {
     order: ["overview", "results", "internals", "features", "limits", "start", "layout"],
   },
   cyclops: {
-    font: martian.variable, tint: "#eff4fc", accent: "#1b3a6b", label: 12, features: "columns",
+    font: martian.variable, tint: "#eff4fc", accent: "#1b3a6b", label: 12, features: "runin",
     caption: "Only one direction reaches the monitor. Acknowledgements in that direction reveal how much was sent in the other.",
     order: ["overview", "results", "features", "internals", "limits", "start", "layout"],
   },
@@ -73,15 +73,15 @@ export const themes: Record<string, Theme> = {
   "invoice-ai": {
     font: condensed.variable, tint: "#f7faeb", accent: "#47601a", label: 16, features: "ledger",
     caption: "Cheap, exact methods go first. Each stage only sees the fields the one before it could not resolve.",
-    order: ["overview", "features", "internals", "limits"],
+    order: ["overview", "results", "internals", "features", "limits"],
   },
   "enterprise-rag": {
-    font: redhat.variable, tint: "#f8f3fe", accent: "#5a45b0", label: 14.5, features: "grid",
+    font: albert.variable, tint: "#f8f3fe", accent: "#5a45b0", label: 15, features: "grid",
     caption: "Two people ask the same question and search different passages.",
     order: ["overview", "internals", "features", "limits"],
   },
   "shl-recommender": {
-    font: schibsted.variable, tint: "#edfafb", accent: "#066575", label: 15, features: "columns",
+    font: schibsted.variable, tint: "#edfafb", accent: "#066575", label: 15, features: "runin",
     caption: "Two rankings that disagree, joined by position and then checked against the catalogue. A small invented example.",
     order: ["overview", "features", "internals", "start", "layout"],
   },
@@ -91,12 +91,12 @@ export const themes: Record<string, Theme> = {
     order: ["overview", "internals", "features", "limits", "start", "layout"],
   },
   "deadlock-gnn": {
-    font: space.variable, tint: "#f0f3f5", accent: "#3b5375", label: 14, features: "ledger",
+    font: chivo.variable, tint: "#f0f3f5", accent: "#3b5375", label: 15, features: "ledger",
     caption: "Left, the pattern it looks for. Right, how the network and the classical checks reach one verdict.",
     order: ["overview", "internals", "limits", "features", "start", "layout"],
   },
   synapse: {
-    font: onest.variable, tint: "#fdf1f9", accent: "#a02363", label: 14.5, features: "columns",
+    font: onest.variable, tint: "#fdf1f9", accent: "#a02363", label: 14.5, features: "runin",
     caption: "The tables behind the map, and the check every suggested link has to pass.",
     order: ["overview", "features", "internals", "limits", "start", "layout"],
   },
@@ -106,7 +106,7 @@ export const themes: Record<string, Theme> = {
     order: ["overview", "features", "internals", "start", "layout", "limits"],
   },
   "clothing-search": {
-    font: azeret.variable, tint: "#fff2f5", accent: "#7a1735", label: 13, features: "ledger",
+    font: jost.variable, tint: "#fff2f5", accent: "#7a1735", label: 15, features: "ledger",
     caption: "Two descriptions with the same words, as the positional index stores them.",
     order: ["overview", "results", "internals", "features", "start", "layout"],
   },

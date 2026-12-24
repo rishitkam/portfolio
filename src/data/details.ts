@@ -554,7 +554,7 @@ cp .env.example .env
     ],
     tables: [
       {
-        title: "Measured results",
+        title: "Threat detection",
         head: ["Test", "Result"],
         rows: [
           ["Macro F1, 7 threat classes, simulated traffic", "0.967"],
@@ -735,7 +735,7 @@ UNAVAILABLE   a source it depends on could not be used`,
         ],
       },
     ],
-    limits: ["Accuracy was measured on a benchmark of 20 invoices.", "The code belongs to Shiv Nadar Foundation and is private."],
+    limits: ["Accuracy was measured on a benchmark of 20 invoices."],
   },
 
   "enterprise-rag": {
@@ -779,7 +779,6 @@ UNAVAILABLE   a source it depends on could not be used`,
         ],
       },
     ],
-    limits: ["The code belongs to Shiv Nadar Foundation and is private."],
   },
 
   "shl-recommender": {
