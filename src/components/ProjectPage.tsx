@@ -1,35 +1,19 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
-import { details, type Detail, type Table } from "@/data/details";
+import { details, type Table } from "@/data/details";
 import type { Work } from "@/data/work";
 import Badges, { GithubLogo } from "./Badges";
 import Bars from "./Bars";
 import Code from "./Code";
+import Diagram from "./Diagram";
+import Footer from "./Footer";
 import Header from "./Header";
 import Icon from "./Icon";
 import Near from "./Near";
+import Toc from "./Toc";
+import { themes, type SectionId } from "./themes";
 
 const SIZES = "(max-width: 1180px) 100vw, 1100px";
-
-function Flow({ flow }: { flow: Detail["flow"] }) {
-  return (
-    <>
-      <ol className="flow">
-        {flow.stages.map((stage) => (
-          <li key={stage[0][0]}>
-            {stage.map(([title, text]) => (
-              <div key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            ))}
-          </li>
-        ))}
-      </ol>
-      {flow.note && <p className="note">{flow.note}</p>}
-    </>
-  );
-}
 
 function DataTable({ t }: { t: Table }) {
   return (
@@ -39,15 +23,13 @@ function DataTable({ t }: { t: Table }) {
         <table>
           <thead>
             <tr>
-              {t.head.map((h, i) => (
-                <th key={h} scope="col" className={i === t.strong ? "strong" : undefined}>
-                  {h}
-                </th>
+              {t.head.map((h) => (
+                <th key={h} scope="col">{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {t.rows.map((r) => (
+            {t.rows.map((r, n) => (
               <tr key={r[0]}>
                 {r.map((c, i) =>
                   i === 0 ? (
@@ -55,7 +37,7 @@ function DataTable({ t }: { t: Table }) {
                       {c}
                     </th>
                   ) : (
-                    <td key={i} className={i === t.strong ? "strong" : undefined}>
+                    <td key={i} className={i === (t.best?.[n] ?? t.strong) ? "strong" : undefined}>
                       {c}
                     </td>
                   ),
@@ -74,9 +56,10 @@ export default function ProjectPage({ w }: { w: Work }) {
   const d = details[w.slug];
   const [first, ...rest] = w.images ?? [];
 
-  const sections: [id: string, title: string, body: ReactNode][] = [
-    [
-      "overview",
+  const theme = themes[w.slug];
+
+  const all: Record<SectionId, [title: string, body: ReactNode] | null | undefined | false> = {
+    overview: [
       "Overview",
       <div key="o" className="prose">
         {d.overview.map((p) => (
@@ -84,10 +67,9 @@ export default function ProjectPage({ w }: { w: Work }) {
         ))}
       </div>,
     ],
-    [
-      "features",
+    features: [
       "Features",
-      <dl key="f" className="features">
+      <dl key="f" className="features" data-form={theme.features}>
         {d.features.map(([k, v]) => (
           <div key={k}>
             <dt>{k}</dt>
@@ -96,9 +78,7 @@ export default function ProjectPage({ w }: { w: Work }) {
         ))}
       </dl>,
     ],
-    ["architecture", "Architecture", <Flow key="a" flow={d.flow} />],
-    [
-      "how-it-works",
+    internals: [
       "How it works",
       <div key="h" className="internals">
         {d.internals.map((s) => (
@@ -116,38 +96,29 @@ export default function ProjectPage({ w }: { w: Work }) {
         ))}
       </div>,
     ],
-  ];
-  if (d.tables || w.bars)
-    sections.push([
-      "results",
+    results: (d.tables || w.bars) && [
       "Results",
       <div key="r">
         {w.bars && <Bars bars={w.bars} />}
         {d.tables?.map((t) => <DataTable key={t.title} t={t} />)}
       </div>,
-    ]);
-  if (rest.length)
-    sections.push([
-      "screenshots",
+    ],
+    screenshots: rest.length > 0 && [
       "Screenshots",
       <div key="s">
         {rest.map((im) => (
           <Image key={im.src} className="shot" src={im.src} alt={im.alt} width={im.w} height={im.h} sizes={SIZES} />
         ))}
       </div>,
-    ]);
-  if (d.start)
-    sections.push([
-      "getting-started",
+    ],
+    start: d.start && [
       "Getting started",
       <div key="g">
         {d.start.text && <p className="lead">{d.start.text}</p>}
         <Code text={d.start.code} />
       </div>,
-    ]);
-  if (d.layout)
-    sections.push([
-      "structure",
+    ],
+    layout: d.layout && [
       "Project structure",
       <dl key="p" className="tree">
         {d.layout.map(([k, v]) => (
@@ -157,20 +128,23 @@ export default function ProjectPage({ w }: { w: Work }) {
           </div>
         ))}
       </dl>,
-    ]);
-  if (d.limits)
-    sections.push([
-      "limitations",
+    ],
+    limits: d.limits && [
       "Limitations",
       <ul key="l" className="limits">
         {d.limits.map((l) => (
           <li key={l}>{l}</li>
         ))}
       </ul>,
-    ]);
+    ],
+  };
+  const sections = theme.order.flatMap((id) => (all[id] ? [{ id, title: all[id][0], body: all[id][1] }] : []));
 
   return (
-    <>
+    <div
+      className={`themed ${theme.font}`}
+      style={{ "--tint": theme.tint, "--accent": theme.accent, "--label": `${theme.label}px` } as CSSProperties}
+    >
       <Header />
       <main className="wrap work project">
         <div className="project-head">
@@ -195,9 +169,11 @@ export default function ProjectPage({ w }: { w: Work }) {
           <Image className="shot" src={first.src} alt={first.alt} width={first.w} height={first.h} sizes={SIZES} priority />
         )}
 
+        <Diagram slug={w.slug} caption={theme.caption} flow={d.flow} />
+
         <div className="doc">
           <div className="doc-main">
-            {sections.map(([id, title, body]) => (
+            {sections.map(({ id, title, body }) => (
               <section key={id} id={id}>
                 <h2>{title}</h2>
                 {body}
@@ -205,16 +181,7 @@ export default function ProjectPage({ w }: { w: Work }) {
             ))}
           </div>
           <aside>
-            <nav aria-label="On this page">
-              <h2>On this page</h2>
-              <ul>
-                {sections.map(([id, title]) => (
-                  <li key={id}>
-                    <a href={`#${id}`}>{title}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <Toc items={sections.map(({ id, title }) => [id, title])} />
             <div>
               <h2>About</h2>
               <p>{w.year}</p>
@@ -224,6 +191,7 @@ export default function ProjectPage({ w }: { w: Work }) {
         </div>
         <Near w={w} />
       </main>
-    </>
+      <Footer />
+    </div>
   );
 }

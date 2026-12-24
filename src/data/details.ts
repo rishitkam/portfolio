@@ -1,7 +1,7 @@
 /** Technical write-up for each project page. Every figure comes from the project's own code, reports or evaluation output. */
 export type Badge = { icon?: string; label: string; value?: string; color?: string };
 export type Node = [title: string, detail: string];
-export type Table = { title: string; head: string[]; rows: string[][]; strong?: number; note?: string };
+export type Table = { title: string; head: string[]; rows: string[][]; strong?: number; /** Best column in each row, when it is not always the same one. */ best?: number[]; note?: string };
 export type Section = { title: string; text: string[]; code?: string };
 
 export type Detail = {
@@ -175,19 +175,6 @@ ollama pull qwen3:4b
         ],
       },
     ],
-    tables: [
-      {
-        title: "Latency on a live call",
-        head: ["Stage", "Time"],
-        rows: [
-          ["Speech to text", "about 0.5 s"],
-          ["First token from the model", "0.7 to 1.0 s"],
-          ["First audio from text to speech", "about 0.2 s"],
-          ["Time to respond", "1.5 to 2 s"],
-        ],
-        strong: 1,
-      },
-    ],
     start: {
       text: "Needs Python 3.12, Node 20 and API keys for OpenAI (or Gemini) and ElevenLabs.",
       code: `git clone https://github.com/rishitkam/lindenclinic-voiceagent.git
@@ -278,7 +265,7 @@ reliability[u] = (n[u] * agreement[u] + c * r0) / (n[u] + c)`,
     tables: [
       {
         title: "Average places lost under fake one-star reviews",
-        head: ["Fake reviews", "Plain average", "Bayesian", "Median", "Trust"],
+        head: ["Fake reviews", "Plain average", "Bayesian", "Median", "Trust (ours)"],
         rows: [
           ["1%", "238", "225", "0", "160"],
           ["5%", "644", "662", "143", "459"],
@@ -286,7 +273,7 @@ reliability[u] = (n[u] * agreement[u] + c * r0) / (n[u] + c)`,
           ["20%", "2,384", "2,824", "696", "2,395"],
           ["50%", "4,515", "5,513", "2,682", "5,682"],
         ],
-        strong: 4,
+        best: [3, 3, 3, 3, 3],
         note: "45 targets, ranked among 7,166 phones. The median resists this attack but is the easiest to game with fake five-star reviews.",
       },
       {
@@ -482,7 +469,7 @@ python3 -m venv .venv
           ["Pattern named correctly", "n/a", "8.0%", "44.3%", "51.1%"],
           ["Tokens per case", "0", "1,296", "2,679", "4,818"],
         ],
-        strong: 4,
+        best: [1, 1, 1, 4, 1],
       },
     ],
     start: {
@@ -502,6 +489,10 @@ cp .env.example .env
       ["src/graphite/policy.py", "Policy rules R1 to R10"],
       ["src/graphite/situation.py", "The vector behind case memory"],
       ["DECISIONS.md", "Every decision, including the evaluation traps"],
+    ],
+    limits: [
+      "On accuracy alone, asking the graph how similar cases ended (85.7%) beats the full agent (75.6%). The agent is better at naming the pattern and explaining the case.",
+      "The gap between the agent and GraphRAG is about three cases out of 168, which is too small to call a win.",
     ],
   },
 
@@ -963,6 +954,7 @@ npm install && npm run dev`,
     overview: [
       "Processes and the resources they hold or request form a directed graph, and a deadlock is a pattern in it. This project generates resource allocation graphs, labels them with classical operating system algorithms, and trains a relational graph network to classify them.",
       "Request edges and assignment edges mean opposite things, so the network learns separate weights for each. Its prediction is then combined with the classical checks.",
+      "A cycle found by the classical search settles the matter whatever the network says. The open question is what the network adds, and one of its inputs still hints at the answer. The limitations below explain why its accuracy is not quoted here.",
     ],
     features: [
       ["Graph generator", "Random graphs of 4 to 12 processes and 3 to 10 resources, balanced between safe and deadlocked."],

@@ -3,7 +3,11 @@
 import { useState } from "react";
 
 export default function Code({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
+  const [label, setLabel] = useState("Copy");
+  const say = (text: string) => {
+    setLabel(text);
+    setTimeout(() => setLabel("Copy"), 1600);
+  };
   return (
     <div className="code">
       <pre tabIndex={0}>
@@ -14,13 +18,15 @@ export default function Code({ text }: { text: string }) {
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(text);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 1600);
-          } catch {}
+            say("Copied");
+          } catch {
+            say("Copy failed");
+          }
         }}
       >
-        {copied ? "Copied" : "Copy"}
+        {label}
       </button>
+      <span className="sr" aria-live="polite">{label === "Copy" ? "" : label}</span>
     </div>
   );
 }

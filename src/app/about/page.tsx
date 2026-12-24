@@ -3,6 +3,7 @@ import { join } from "node:path";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { me } from "@/data/work";
 
@@ -118,6 +119,7 @@ export default function About() {
               <div><dt>CGPA</dt><dd>9.56 / 10</dd></div>
               <div><dt>Degree</dt><dd>B.Tech, Computer Science</dd></div>
               <div><dt>Minor</dt><dd>Mathematics</dd></div>
+              <div><dt>Graduating</dt><dd>2028</dd></div>
               <div><dt>Based in</dt><dd>Delhi NCR, India</dd></div>
             </dl>
             <p className="links">
@@ -128,9 +130,9 @@ export default function About() {
           </div>
         </div>
 
+        <Entries title="Experience" items={experience} />
         <Entries title="Education" items={education} />
         <Entries title="Recognition" items={recognition} />
-        <Entries title="Experience" items={experience} />
 
         <section>
           <h2>Skills</h2>
@@ -144,6 +146,7 @@ export default function About() {
           </div>
         </section>
       </main>
+      <Footer />
     </>
   );
 }

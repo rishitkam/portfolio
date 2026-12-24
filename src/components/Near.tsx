@@ -7,10 +7,13 @@ export default function Near({ w }: { w: Work }) {
   const near = [work[(at + work.length - 1) % work.length], work[(at + 1) % work.length]];
   return (
     <nav className="near" aria-label="More projects">
-      {near.map((n) => (
+      {near.map((n, i) => (
         <Link key={n.slug} href={hrefFor(n)}>
           <Icon slug={n.slug} />
-          {n.name}
+          <span>
+            <small>{i === 0 ? "Previous" : "Next"}</small>
+            {n.name}
+          </span>
         </Link>
       ))}
       <Link href="/projects" className="near-all">

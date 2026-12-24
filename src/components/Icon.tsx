@@ -40,7 +40,7 @@ const ICONS: Record<string, { bg: string; art: ReactNode }> = {
   },
   // An order with the one value the reader found.
   "project-register": {
-    bg: "#f0ede4",
+    bg: "#cfe3e8",
     art: (
       <>
         <path d="M27 18H61L75 32V82H27Z" fill="#173f49" />

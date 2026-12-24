@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Work } from "@/data/work";
 import Bars from "./Bars";
 import Detection from "./Detection";
+import Footer from "./Footer";
 import FlightPath from "./FlightPath";
 import Fleet from "./Fleet";
 import Header from "./Header";
@@ -15,20 +16,22 @@ export default function WorkPage({ w }: { w: Work }) {
     <>
       <Header />
       <main className="wrap work">
-        <div className="work-head">
+        <div className="project-head">
           <Icon slug={w.slug} />
-          <h1>{w.name}</h1>
-          <p className="work-line">{w.line}</p>
-          {w.links.length > 0 && (
-            <p className="links">
-              {w.links.map((l) => (
-                <a key={l.href} href={l.href}>
-                  {l.label}
-                </a>
-              ))}
-            </p>
-          )}
+          <div>
+            <h1>{w.name}</h1>
+            <p className="work-line">{w.line}</p>
+          </div>
         </div>
+        {w.links.length > 0 && (
+          <p className="buttons">
+            {w.links.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </p>
+        )}
 
         {w.slug === "uav-oran" && <FlightPath />}
         {w.slug === "foa" && <Fleet />}
@@ -36,7 +39,7 @@ export default function WorkPage({ w }: { w: Work }) {
           <Image className="shot" src={first.src} alt={first.alt} width={first.w} height={first.h} sizes="(max-width: 1180px) 100vw, 1100px" priority />
         )}
 
-        <div className="work-body">
+        <div className="work-body" data-solo={!w.results || undefined}>
           <div className="prose">
             {w.body?.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
@@ -113,6 +116,7 @@ export default function WorkPage({ w }: { w: Work }) {
 
         <Near w={w} />
       </main>
+      <Footer />
     </>
   );
 }

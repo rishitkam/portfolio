@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Fleet from "@/components/Fleet";
+import Footer from "@/components/Footer";
 import FlightPath from "@/components/FlightPath";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
@@ -38,8 +39,8 @@ export default function Home() {
               <h3><Link href={hrefFor(foa)}>{foa.name}</Link></h3>
               <p>{foa.line}</p>
               <p>
-                In our hardest test, attackers beat the usual self-learning detector in 43% of runs. They beat FOA in
-                1.9%, the lowest of any method we tested that needs no labels. We are still developing it.
+                When network traffic was shifting fast, attackers beat FOA in 1.9% of runs. The next best method that
+                needs no labels lost 8.3%, and the weakest lost 43%. We are still developing it.
               </p>
               <p className="links">
                 {foa.links.slice(0, 2).map((l) => (
@@ -62,24 +63,6 @@ export default function Home() {
         </section>
 
         <section>
-          <div className="row">
-            <h2>Recent projects</h2>
-            <Link href="/projects">All projects</Link>
-          </div>
-          <div className="grid">
-            {recent.map((w) => (
-              <Link key={w.slug} href={hrefFor(w)} className="card">
-                <span className="card-fig">
-                  <Image src={w.images![0].src} alt="" width={w.images![0].w} height={w.images![0].h} sizes="(max-width: 700px) 100vw, 540px" />
-                </span>
-                <h3>{w.name}</h3>
-                <p>{w.line}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <section>
           <h2>Experience</h2>
           <div className="entries">
             <div>
@@ -88,7 +71,7 @@ export default function Home() {
                 <h3>AI Engineering Intern, Shiv Nadar Foundation</h3>
                 <p>
                   Built <Link href="/projects/invoice-ai">Invoice AI</Link>, which reads confidential invoices on local
-                  models and went from 27.7% to 95.0% accuracy, and the back end of an{" "}
+                  models and went from 27.7% to 95.0% accuracy on a 20-invoice benchmark, and the back end of an{" "}
                   <Link href="/projects/enterprise-rag">access-controlled document search</Link>.
                 </p>
               </div>
@@ -118,15 +101,27 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <section>
+          <div className="row">
+            <h2>Recent projects</h2>
+            <Link href="/projects">All projects</Link>
+          </div>
+          <div className="grid">
+            {recent.map((w) => (
+              <Link key={w.slug} href={hrefFor(w)} className="card">
+                <span className="card-fig">
+                  <Image src={w.images![0].src} alt="" width={w.images![0].w} height={w.images![0].h} sizes="(max-width: 700px) 100vw, 540px" />
+                </span>
+                <h3>{w.name}</h3>
+                <p>{w.line}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
       </main>
 
-      <footer className="wrap footer">
-        <a href={`mailto:${me.email}`} className="mail">{me.email}</a>
-        <p className="links">
-          <a href={me.github}>GitHub</a>
-          <a href={me.linkedin}>LinkedIn</a>
-        </p>
-      </footer>
+      <Footer />
     </>
   );
 }
