@@ -113,7 +113,7 @@ export default function Home() {
               <p className="when">2024 to 2028</p>
               <div>
                 <h3>B.Tech in Computer Science and Engineering, minor in Mathematics</h3>
-                <p>Shiv Nadar University. CGPA 9.56 out of 10. Dean’s List three times.</p>
+                <p>Shiv Nadar University. CGPA 9.56 out of 10. Dean’s List three times and counting.</p>
               </div>
             </div>
           </div>

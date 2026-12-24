@@ -35,7 +35,7 @@ const education: Entry[] = [
 ];
 
 const recognition: Entry[] = [
-  { when: "2024 to 2026", title: "Dean’s List, three times", text: "Shiv Nadar University." },
+  { when: "2024 to now", title: "Dean’s List, three times and counting", text: "Shiv Nadar University." },
   {
     when: "2026",
     title: "6th of more than 250 applicants, Hackdata",
