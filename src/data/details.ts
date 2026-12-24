@@ -600,7 +600,7 @@ python3 -m halfsight.ingest your_capture.pcap`,
       { icon: "pytest", label: "tests", value: "69 passing", color: GREEN },
     ],
     overview: [
-      "Ask a language model for a study plan and it will invent courses and place them in the wrong order. In Alma the model works only at the edges. It reads what a learner wrote, and later explains the result. Everything between is a pure function of the learner’s profile and a catalogue of real courses.",
+      "Language models asked for a study plan often invent courses or order them wrongly. In Alma the model works only at the edges. It reads what a learner wrote, and later explains the result. Everything between is a pure function of the learner’s profile and a catalogue of real courses.",
       "The plan comes from a prerequisite graph and an optimiser, so the same learner always gets the same plan, a prerequisite never follows the topic that needs it, and a course that does not exist cannot be recommended.",
     ],
     features: [
@@ -867,7 +867,7 @@ ENABLE_RERANKER=true ENABLE_QUERY_EXPANSION=true \\
       { icon: "tailwindcss", label: "Tailwind CSS" },
     ],
     overview: [
-      "During a heatwave or a disaster, electricity demand can exceed supply, and someone has to choose where the power goes off. This system assesses the situation, computes three plans that cover the shortfall, and puts them in front of an operator.",
+      "During a heatwave or a disaster, electricity demand can exceed supply, and operators must choose where to cut power. This system assesses the situation, computes three plans that cover the shortfall, and puts them in front of an operator.",
       "Responsibility is split on purpose. Models judge risk, a solver does the arithmetic, and a person decides. The workflow stops until the operator responds, and no plan runs without approval.",
     ],
     features: [
@@ -1028,8 +1028,8 @@ streamlit run demo.py`,
       { label: "Groq", color: "#c93f24" },
     ],
     overview: [
-      "Synapse is a second brain. Each note becomes a node in a graph, and a language model finds the concepts in it, writes a summary and links it to related notes. The collection can then be explored as a map or questioned in a chat.",
-      "The model’s output is never trusted as it comes. Links are saved only when they point to a note that exists and are strong enough to matter.",
+      "Synapse organises personal notes as a knowledge graph. Each note becomes a node in a graph, and a language model finds the concepts in it, writes a summary and links it to related notes. The collection can then be explored as a map or questioned in a chat.",
+      "The model’s output is validated before it is stored. Links are saved only when they point to a note that exists and are strong enough to matter.",
     ],
     features: [
       ["One-click analysis", "A summary, three to eight concepts with categories, and links to other notes."],
@@ -1098,7 +1098,7 @@ python app.py`,
       { icon: "jupyter", label: "Jupyter" },
     ],
     overview: [
-      "Almost nobody reads a privacy policy. This tool takes one as text or PDF and returns a short report: what is collected, how and why, which clauses are risky, which rights are given up, and how the company has behaved in the past.",
+      "Privacy policies are long and rarely read in full. This tool takes one as text or PDF and returns a short report: what is collected, how and why, which clauses are risky, which rights are given up, and how the company has behaved in the past.",
       "The work is divided between four specialist agents that run at the same time in a LangGraph workflow. Afterwards the reader can ask follow-up questions about the same document.",
     ],
     features: [
@@ -1166,7 +1166,7 @@ jupyter notebook capstone-code-advanced.ipynb`,
     ],
     overview: [
       "A search engine over 100 clothing descriptions, written in plain Python. The only dependency is NLTK’s Porter stemmer. It supports ranked search, exact phrases, words within a set distance, and a smart mode that combines them.",
-      "It makes one idea easy to see. A bag-of-words ranker knows which words are present, while a positional index knows how they are arranged. I wrote the positional index, phrase and proximity search, and the combined ranking.",
+      "The project compares two approaches. A bag-of-words ranker knows which words are present, while a positional index knows how they are arranged. I wrote the positional index, phrase and proximity search, and the combined ranking.",
     ],
     features: [
       ["Ranked search", "Vector space model with lnc.ltc weighting and cosine similarity."],

@@ -56,8 +56,8 @@ export default function Home() {
               <h3><Link href={hrefFor(foa)}>{foa.name}</Link></h3>
               <p>{foa.line}</p>
               <p>
-                When network traffic was shifting fast, attackers beat FOA in 1.9% of runs. The next best method that
-                needs no labels lost 8.3%, and the weakest lost 43%. We are still developing it.
+                Under strong traffic drift, attackers compromised FOA in 1.9% of runs, against 8.3% for the next best
+                label-free method and 43.1% for the weakest. The method is in active development.
               </p>
               <p className="links">
                 {foa.links.slice(0, 2).map((l) => (
@@ -72,8 +72,8 @@ export default function Home() {
               <h3><Link href={hrefFor(uav)}>{uav.name}</Link></h3>
               <p>{uav.line}</p>
               <p>
-                We plan to train a reinforcement learning agent that prepares the next cell before the drone reaches
-                it. The project was approved in October 2026 and is under way.
+                The planned method is a reinforcement learning agent that reserves capacity in the next cell before the
+                drone arrives. The project was approved in October 2026 and is under way.
               </p>
             </div>
           </article>

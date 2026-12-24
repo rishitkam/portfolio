@@ -79,7 +79,7 @@ export default function WorkPage({ w }: { w: Work }) {
 
         {w.journey && (
           <section className="journey">
-            <h2>How we got here</h2>
+            <h2>Research timeline</h2>
             <ol>
               {w.journey.map((s, i, all) => (
                 <li key={s.title}>
@@ -97,7 +97,7 @@ export default function WorkPage({ w }: { w: Work }) {
         )}
         {w.next && (
           <section className="next">
-            <h2>What comes next</h2>
+            <h2>Next steps</h2>
             {w.next.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
             ))}

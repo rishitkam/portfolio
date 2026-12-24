@@ -11,7 +11,7 @@ import { me } from "@/data/work";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Rishit Kamboj studies computer science and mathematics at Shiv Nadar University.",
+  description: "Rishit Kamboj applies machine learning to security and operations. Computer science, Shiv Nadar University.",
 };
 
 /** Save a photo as public/me.png and it replaces the placeholder on the next build. */
@@ -81,15 +81,19 @@ export default function About() {
             <h1>About me</h1>
             <div className="prose">
               <p>
-                I study computer science at Shiv Nadar University, with a minor in mathematics. I like problems where
-                the maths decides something, and I like building the thing afterwards to see if it holds up. I’m based in Delhi NCR, my CGPA is
-                9.56 out of 10, and I graduate in 2028.
+                I apply machine learning to problems that organisations face in security and operations. My research
+                covers <Link href="/research/foa">intrusion detection that resists poisoning by attackers</Link> and{" "}
+                <Link href="/research/uav-oran">radio resource allocation for drones on mobile networks</Link>.
               </p>
               <p>
-                My research is on <Link href="/research/foa">detectors that can keep learning without being fooled</Link>{" "}
-                and on <Link href="/research/uav-oran">keeping drones connected</Link>. I also spend a lot of time on
-                small language models and open-source AI, and on <Link href="/projects">projects</Link> that put them to
-                use.
+                My <Link href="/projects">projects</Link> carry the same work into complete systems: fraud
+                investigation, network threat detection, invoice processing and access-controlled document search. Where
+                the data is confidential, I use small, open-source language models that run on the company’s own
+                machines.
+              </p>
+              <p>
+                I study computer science at Shiv Nadar University, Delhi NCR, with a minor in mathematics. My CGPA is
+                9.56 out of 10, and I graduate in 2028.
               </p>
             </div>
           </div>
