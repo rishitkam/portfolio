@@ -8,11 +8,15 @@ export type Work = {
   year: string;
   /** One sentence: what it is. */
   line: string;
+  /** The strongest fact about it, for lists. */
+  boast: string;
   /** Research pages only. Projects are written up in details.ts. */
   body?: string[];
   results?: [string, string][];
   bars?: { title: string; unit: string; items: Bar[] };
   images?: { src: string; alt: string; w: number; h: number }[];
+  /** A recording, shown first on the page in place of the first image. */
+  video?: { src: string; poster: string; w: number; h: number; label: string; note: string };
   built?: string;
   team?: string;
   status?: string;
@@ -21,13 +25,15 @@ export type Work = {
   links: Link[];
 };
 
+/** Biggest first. Lists, the canvas and previous/next follow this order. */
 export const work: Work[] = [
   {
     slug: "foa",
     kind: "research",
     name: "Fleet-Orthogonal Adaptation",
     year: "2026",
-    line: "An update rule that lets IoT intrusion detectors keep learning without letting an attacker teach them the wrong thing.",
+    line: "Keeps self-learning intrusion detectors from being poisoned by attackers.",
+    boast: "4× fewer compromises than the next best",
     body: [
       "An intrusion detector on a home or office network has to keep learning, because normal traffic changes over time. That learning is also its weak point. A patient attacker can shift the traffic a little at a time until the detector accepts an attack as normal. Detectors that stop learning when something looks suspicious have the opposite problem: an attacker can trip them on purpose and leave them frozen.",
       "FOA runs on the gateway, which already sees the traffic of every device. It uses the other devices as a second witness. If devices from other vendors see the same change, the change is applied. Whatever is specific to one device passes through a budget tied to a slowly moving reference. Over any window of time, an attacker can move a detector only by a fixed distance plus a fixed rate, however old the device is.",
@@ -100,7 +106,8 @@ export const work: Work[] = [
     kind: "research",
     name: "Flight-path-aware radio for drones",
     year: "2026",
-    line: "If the network already knows where a drone is going to fly, can it keep the connection better?",
+    line: "Prepares a mobile network for where a drone will fly next.",
+    boast: "Approved undergraduate research",
     body: [
       "A drone on a mobile network is a difficult user. From the air it can see many base stations at once, so it picks up interference from all of them and is handed from one cell to the next as it moves. The network usually reacts after the signal has already dropped.",
       "Most drones fly a route that is planned in advance. We want to find out how much that knowledge is worth. If the network knows the path, it can set aside radio resources in the next cell before the drone gets there.",
@@ -111,76 +118,12 @@ export const work: Work[] = [
     links: [],
   },
   {
-    slug: "project-register",
-    kind: "project",
-    name: "Project Register",
-    year: "2026",
-    line: "Projects, budgets, invoices and purchase orders in one place, with an AI reader that never leaves the company network.",
-    results: [
-      ["Fields read correctly on 15 unseen orders", "128 of 135"],
-      ["Model", "4B, on a laptop"],
-      ["Automated tests", "481"],
-      ["Interface", "English and German"],
-    ],
-    images: [
-      { src: "/img/register.webp", alt: "Project Register overview with overdue invoices and yearly budgets", w: 1600, h: 941 },
-      { src: "/img/register-read.webp", alt: "A purchase order next to the values the model read from it", w: 1600, h: 1058 },
-    ],
-    links: [{ label: "Code", href: "https://github.com/rishitkam/Self-Hosted-Project-Register-Local-PO-AI" }],
-  },
-  {
-    slug: "linden",
-    kind: "project",
-    name: "Linden",
-    year: "2026",
-    line: "A voice receptionist for a doctor’s clinic. Call it, ask for a doctor, and book or cancel an appointment.",
-    results: [
-      ["Time to respond", "1.5 to 2 s"],
-      ["Speech to text", "about 0.5 s"],
-      ["First word from the model", "0.7 to 1 s"],
-      ["Text to speech", "about 0.2 s"],
-    ],
-    images: [
-      { src: "/img/linden.webp", alt: "Linden clinic dashboard with doctors, open slots and appointments", w: 1600, h: 900 },
-      { src: "/img/linden-call.webp", alt: "A booking arriving on the dashboard during a call", w: 1600, h: 900 },
-    ],
-    links: [{ label: "Code", href: "https://github.com/rishitkam/lindenclinic-voiceagent" }],
-  },
-  {
-    slug: "phonesense",
-    kind: "project",
-    name: "PhoneSense",
-    year: "2026",
-    line: "A smartphone search engine that asks whether reviewer trust can hold up against fake reviews.",
-    results: [
-      ["Phones", "7,166"],
-      ["Reviews", "575,816"],
-      ["Best nDCG@10, keyword search with filters", "0.693"],
-    ],
-    team: "With Dhrithi Shashibushan and Palleti Viraja",
-    links: [{ label: "Code", href: "https://github.com/Dhrithi-sh/PhoneSense" }],
-  },
-  {
-    slug: "dhvani",
-    kind: "project",
-    name: "Dhvani",
-    year: "2026",
-    line: "A search engine for Hindi news that works in Hindi, Hinglish or English, however you spell it.",
-    results: [
-      ["Articles", "5,000"],
-      ["Precision at 10 with BM25", "0.677"],
-      ["English queries, before and after learned translation", "0.49 to 0.58"],
-      ["MAP, before and after learning to rank", "0.69 to 0.81"],
-    ],
-    team: "With Dhrithi Shashibushan, Palleti Viraja and Riya",
-    links: [{ label: "Code", href: "https://github.com/InformationRetrieval-Mid/Dhvani-lingual" }],
-  },
-  {
     slug: "graphite",
     kind: "project",
     name: "Graphite",
     year: "2026",
-    line: "An agent that investigates bank fraud by following connections in a graph.",
+    line: "An AI agent that investigates bank fraud by following links in a graph.",
+    boast: "Traced 20 customers to one shared device",
     bars: {
       title: "Accuracy on 168 held-out cases",
       unit: "%",
@@ -199,7 +142,8 @@ export const work: Work[] = [
     kind: "project",
     name: "Cyclops",
     year: "2026",
-    line: "Network threat detection for places where you can only see one side of the conversation.",
+    line: "Detects network threats while seeing only one side of the traffic.",
+    boast: "8 of 8 real attack captures caught",
     results: [
       ["Real attack captures detected", "8 of 8"],
       ["Macro F1 on simulated traffic", "0.967"],
@@ -211,25 +155,73 @@ export const work: Work[] = [
     links: [{ label: "Code", href: "https://github.com/Pranav4012/-CYCLOPS" }],
   },
   {
-    slug: "alma",
+    slug: "project-register",
     kind: "project",
-    name: "Alma",
+    name: "Project Register",
     year: "2026",
-    line: "Say what you want to learn and how many hours a week you have. It returns a route through real courses.",
+    line: "Runs a company’s projects, with a private AI that reads purchase orders.",
+    boast: "128 of 135 unseen fields right, no cloud",
     results: [
-      ["Courses", "1,214"],
-      ["Prerequisite violations across 54 test cases", "0"],
-      ["Study time against the theoretical best, median", "1.25×"],
+      ["Fields read correctly on 15 unseen orders", "128 of 135"],
+      ["Model", "4B, on a laptop"],
+      ["Automated tests", "481"],
+      ["Interface", "English and German"],
     ],
-    team: "Team project",
-    links: [{ label: "Code", href: "https://github.com/rishitkam/Learning-Path-FInder" }],
+    images: [
+      { src: "/img/register.webp", alt: "Project Register overview with overdue invoices and yearly budgets", w: 1600, h: 941 },
+      { src: "/img/register-read.webp", alt: "A purchase order next to the values the model read from it", w: 1600, h: 1058 },
+    ],
+    links: [{ label: "Code", href: "https://github.com/rishitkam/Self-Hosted-Project-Register-Local-PO-AI" }],
+  },
+  {
+    slug: "phonesense",
+    kind: "project",
+    name: "PhoneSense",
+    year: "2026",
+    line: "Phone search that tests reviewer trust against fake reviews.",
+    boast: "575,816 reviews, 663 passing tests",
+    results: [
+      ["Phones", "7,166"],
+      ["Reviews", "575,816"],
+      ["Best nDCG@10, keyword search with filters", "0.693"],
+    ],
+    team: "With Dhrithi Shashibushan and Palleti Viraja",
+    links: [{ label: "Code", href: "https://github.com/Dhrithi-sh/PhoneSense" }],
+  },
+  {
+    slug: "linden",
+    kind: "project",
+    name: "Linden",
+    year: "2026",
+    line: "A voice agent that books clinic appointments on a live call.",
+    boast: "Replies in 1.5 to 2 seconds",
+    results: [
+      ["Time to respond", "1.5 to 2 s"],
+      ["Speech to text", "about 0.5 s"],
+      ["First word from the model", "0.7 to 1 s"],
+      ["Text to speech", "about 0.2 s"],
+    ],
+    video: {
+      src: "/video/linden-call.mp4",
+      poster: "/video/linden-call.webp",
+      w: 1280,
+      h: 720,
+      label: "A live call with Linden: booking an appointment, then cancelling it",
+      note: "A real call, 3 minutes with sound.",
+    },
+    images: [
+      { src: "/img/linden.webp", alt: "Linden clinic dashboard with doctors, open slots and appointments", w: 1600, h: 900 },
+      { src: "/img/linden-call.webp", alt: "A booking arriving on the dashboard during a call", w: 1600, h: 900 },
+    ],
+    links: [{ label: "Code", href: "https://github.com/rishitkam/lindenclinic-voiceagent" }],
   },
   {
     slug: "invoice-ai",
     kind: "project",
     name: "Invoice AI",
     year: "2026",
-    line: "Reads Indian GST invoices on local 7B models, so confidential financial data never goes to a cloud language model.",
+    line: "Reads confidential GST invoices on local 7B models.",
+    boast: "Accuracy from 27.7% to 95.0%",
     bars: {
       title: "Field accuracy on the same 20 invoices",
       unit: "%",
@@ -244,11 +236,53 @@ export const work: Work[] = [
     links: [],
   },
   {
+    slug: "dhvani",
+    kind: "project",
+    name: "Dhvani",
+    year: "2026",
+    line: "Hindi news search that understands Hindi, Hinglish and English.",
+    boast: "Learning to rank, MAP 0.69 to 0.81",
+    results: [
+      ["Articles", "5,000"],
+      ["Precision at 10 with BM25", "0.677"],
+      ["English queries, before and after learned translation", "0.49 to 0.58"],
+      ["MAP, before and after learning to rank", "0.69 to 0.81"],
+    ],
+    team: "With Dhrithi Shashibushan, Palleti Viraja and Riya",
+    links: [{ label: "Code", href: "https://github.com/InformationRetrieval-Mid/Dhvani-lingual" }],
+  },
+  {
+    slug: "alma",
+    kind: "project",
+    name: "Alma",
+    year: "2026",
+    line: "Builds a study plan from real courses, in the right order.",
+    boast: "0 ordering mistakes in 54 plans",
+    results: [
+      ["Courses", "1,214"],
+      ["Prerequisite violations across 54 test cases", "0"],
+      ["Study time against the theoretical best, median", "1.25×"],
+    ],
+    team: "Team project",
+    links: [{ label: "Code", href: "https://github.com/rishitkam/Learning-Path-FInder" }],
+  },
+  {
+    slug: "smart-grid",
+    kind: "project",
+    name: "Power Grid Manager",
+    year: "2026",
+    line: "Plans power cuts, then waits for an operator to approve one.",
+    boast: "Multi-agent AI with an exact solver",
+    team: "Team project",
+    links: [{ label: "Code", href: "https://github.com/Lowkirkinuely/smart-grid-system" }],
+  },
+  {
     slug: "enterprise-rag",
     kind: "project",
     name: "Enterprise RAG",
     year: "2026",
-    line: "Search across an organisation’s documents that only returns what you are allowed to read.",
+    line: "Document search that respects who is allowed to read what.",
+    boast: "Access control inside retrieval",
     team: "Shiv Nadar Foundation. The code is private.",
     links: [],
   },
@@ -257,25 +291,18 @@ export const work: Work[] = [
     kind: "project",
     name: "SHL Recommender",
     year: "2026",
-    line: "Recruiters describe a role in conversation and get a shortlist of real assessments.",
+    line: "Turns a hiring conversation into a shortlist of real tests.",
+    boast: "Hybrid search with neural reranking",
     results: [["Assessments in the catalogue", "377"]],
     links: [{ label: "Code", href: "https://github.com/rishitkam/shl-rishit" }],
-  },
-  {
-    slug: "smart-grid",
-    kind: "project",
-    name: "Power Grid Manager",
-    year: "2026",
-    line: "When a grid runs short, it works out three ways to cut power and waits for an operator to choose.",
-    team: "Team project",
-    links: [{ label: "Code", href: "https://github.com/Lowkirkinuely/smart-grid-system" }],
   },
   {
     slug: "deadlock-gnn",
     kind: "project",
     name: "Deadlock GNN",
     year: "2026",
-    line: "A graph neural network that recognises when processes in an operating system are stuck waiting on each other.",
+    line: "A graph neural network that spots deadlocked processes.",
+    boast: "Relational GNN with exact checks",
     links: [{ label: "Code", href: "https://github.com/rishitkam/DeadlockPredictionUsingGNN" }],
   },
   {
@@ -283,7 +310,8 @@ export const work: Work[] = [
     kind: "project",
     name: "Synapse",
     year: "2026",
-    line: "A second brain. Every note becomes a point in a graph, linked to the notes it relates to.",
+    line: "Turns your notes into a linked graph you can chat with.",
+    boast: "Knowledge graph built by an LLM",
     links: [{ label: "Code", href: "https://github.com/rishitkam/Dependency-Graph-Productivity-Engine" }],
   },
   {
@@ -291,7 +319,8 @@ export const work: Work[] = [
     kind: "project",
     name: "Policy Analyzer",
     year: "2025",
-    line: "Reads a privacy policy and tells you what you are agreeing to.",
+    line: "Tells you what a privacy policy makes you agree to.",
+    boast: "4 AI agents working in parallel",
     links: [
       { label: "Code", href: "https://github.com/rishitkam/capstone-project" },
       {
@@ -305,7 +334,8 @@ export const work: Work[] = [
     kind: "project",
     name: "Clothing Search",
     year: "2026",
-    line: "A small search engine for clothes, written from scratch in Python.",
+    line: "A clothing search engine written from scratch in Python.",
+    boast: "Precision at 5 from 0.92 to 1.00",
     team: "With Palleti Viraja",
     links: [{ label: "Code", href: "https://github.com/Information-Retrieveal/Clothing-Search-Engine" }],
   },

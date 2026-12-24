@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Host_Grotesk } from "next/font/google";
+import { Geist } from "next/font/google";
 import { me } from "@/data/work";
 import "./globals.css";
 
-const host = Host_Grotesk({ subsets: ["latin"], variable: "--font" });
+const geist = Geist({ subsets: ["latin"], variable: "--font" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rishit-portfolio-jet.vercel.app"),
@@ -13,11 +13,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#f5f5f7", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#f6f5f1", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={host.variable}>
+    <html lang="en" className={geist.variable}>
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <div id="main">{children}</div>

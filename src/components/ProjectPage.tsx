@@ -54,7 +54,9 @@ function DataTable({ t }: { t: Table }) {
 
 export default function ProjectPage({ w }: { w: Work }) {
   const d = details[w.slug];
-  const [first, ...rest] = w.images ?? [];
+  const images = w.images ?? [];
+  const first = w.video ? undefined : images[0];
+  const rest = w.video ? images : images.slice(1);
 
   const theme = themes[w.slug];
 
@@ -164,6 +166,15 @@ export default function ProjectPage({ w }: { w: Work }) {
               </a>
             ))}
           </p>
+        )}
+        {w.video && (
+          <figure className="film">
+            <video controls playsInline preload="none" poster={w.video.poster} width={w.video.w} height={w.video.h} aria-label={w.video.label}>
+              <source src={w.video.src} type="video/mp4" />
+              <a href={w.video.src}>Download the recording</a>
+            </video>
+            <figcaption>{w.video.note}</figcaption>
+          </figure>
         )}
         {first && (
           <Image className="shot" src={first.src} alt={first.alt} width={first.w} height={first.h} sizes={SIZES} priority />

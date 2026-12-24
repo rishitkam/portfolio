@@ -1,22 +1,22 @@
 import {
-  Archivo, Azeret_Mono, Barlow, IBM_Plex_Mono, IBM_Plex_Sans_Condensed, JetBrains_Mono, Literata, Martian_Mono,
-  Newsreader, Red_Hat_Mono, Schibsted_Grotesk, Source_Serif_4, Space_Mono, Spline_Sans_Mono, Tiro_Devanagari_Hindi,
+  Archivo, Azeret_Mono, Barlow, IBM_Plex_Mono, IBM_Plex_Sans_Condensed, JetBrains_Mono, Onest, Martian_Mono,
+  Lexend, Red_Hat_Mono, Schibsted_Grotesk, Public_Sans, Space_Mono, Spline_Sans_Mono, Anek_Devanagari,
 } from "next/font/google";
 
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--display", preload: false });
 const spline = Spline_Sans_Mono({ subsets: ["latin"], variable: "--display", preload: false });
 const archivo = Archivo({ subsets: ["latin"], variable: "--display", preload: false });
-const tiro = Tiro_Devanagari_Hindi({ subsets: ["latin", "devanagari"], weight: "400", variable: "--display", preload: false });
+const anek = Anek_Devanagari({ subsets: ["latin", "devanagari"], variable: "--display", preload: false });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--display", preload: false });
 const martian = Martian_Mono({ subsets: ["latin"], variable: "--display", preload: false });
-const newsreader = Newsreader({ subsets: ["latin"], variable: "--display", preload: false });
+const lexend = Lexend({ subsets: ["latin"], variable: "--display", preload: false });
 const condensed = IBM_Plex_Sans_Condensed({ subsets: ["latin"], weight: ["400", "500"], variable: "--display", preload: false });
 const redhat = Red_Hat_Mono({ subsets: ["latin"], variable: "--display", preload: false });
 const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--display", preload: false });
 const barlow = Barlow({ subsets: ["latin"], weight: ["400", "500"], variable: "--display", preload: false });
 const space = Space_Mono({ subsets: ["latin"], weight: "400", variable: "--display", preload: false });
-const literata = Literata({ subsets: ["latin"], variable: "--display", preload: false });
-const source = Source_Serif_4({ subsets: ["latin"], variable: "--display", preload: false });
+const onest = Onest({ subsets: ["latin"], variable: "--display", preload: false });
+const publicSans = Public_Sans({ subsets: ["latin"], variable: "--display", preload: false });
 const azeret = Azeret_Mono({ subsets: ["latin"], variable: "--display", preload: false });
 
 export type SectionId = "overview" | "features" | "internals" | "results" | "screenshots" | "start" | "layout" | "limits";
@@ -51,7 +51,7 @@ export const themes: Record<string, Theme> = {
     order: ["overview", "internals", "results", "features", "limits", "start", "layout"],
   },
   dhvani: {
-    font: tiro.variable, tint: "#fef3f1", accent: "#b32812", label: 16, features: "glossary",
+    font: anek.variable, tint: "#fef3f1", accent: "#b32812", label: 16, features: "glossary",
     caption: "Three ways of asking about earthquake tremors, and how each one reaches the same index.",
     order: ["overview", "features", "results", "internals", "start", "layout", "limits"],
   },
@@ -66,7 +66,7 @@ export const themes: Record<string, Theme> = {
     order: ["overview", "results", "features", "internals", "limits", "start", "layout"],
   },
   alma: {
-    font: newsreader.variable, tint: "#fff5ef", accent: "#a33d12", label: 17, features: "glossary",
+    font: lexend.variable, tint: "#fff5ef", accent: "#a33d12", label: 14.5, features: "glossary",
     caption: "The model works at the edges. Every decision about the plan is made in code.",
     order: ["overview", "internals", "results", "features", "limits", "start", "layout"],
   },
@@ -96,12 +96,12 @@ export const themes: Record<string, Theme> = {
     order: ["overview", "internals", "limits", "features", "start", "layout"],
   },
   synapse: {
-    font: literata.variable, tint: "#fdf1f9", accent: "#a02363", label: 15, features: "columns",
+    font: onest.variable, tint: "#fdf1f9", accent: "#a02363", label: 14.5, features: "columns",
     caption: "The tables behind the map, and the check every suggested link has to pass.",
     order: ["overview", "features", "internals", "limits", "start", "layout"],
   },
   "policy-analyzer": {
-    font: source.variable, tint: "#f7f3f2", accent: "#6f4a2c", label: 16, features: "glossary",
+    font: publicSans.variable, tint: "#f7f3f2", accent: "#6f4a2c", label: 15, features: "glossary",
     caption: "One policy goes out to four specialists and comes back as one report.",
     order: ["overview", "features", "internals", "start", "layout", "limits"],
   },

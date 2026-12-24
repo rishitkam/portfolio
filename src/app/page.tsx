@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Fleet from "@/components/Fleet";
+import Dock from "@/components/Dock";
 import Footer from "@/components/Footer";
 import FlightPath from "@/components/FlightPath";
 import Header from "@/components/Header";
@@ -20,13 +21,15 @@ export default function Home() {
           <h1>{me.name}</h1>
           <p>{me.title}</p>
         </div>
-        <nav className="strip" aria-label="Projects">
-          {work.map((w) => (
-            <Link key={w.slug} href={hrefFor(w)}>
-              <Icon slug={w.slug} />
-              <span>{w.name}</span>
-            </Link>
-          ))}
+        <nav aria-label="Projects">
+          <Dock axis="x" className="strip">
+            {work.map((w) => (
+              <Link key={w.slug} href={hrefFor(w)} data-dock>
+                <Icon slug={w.slug} />
+                <span>{w.name}</span>
+              </Link>
+            ))}
+          </Dock>
         </nav>
       </div>
 
@@ -115,6 +118,7 @@ export default function Home() {
                 </span>
                 <h3>{w.name}</h3>
                 <p>{w.line}</p>
+                <p className="boast">{w.boast}</p>
               </Link>
             ))}
           </div>
