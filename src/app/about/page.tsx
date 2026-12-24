@@ -44,7 +44,7 @@ const recognition: Entry[] = [
   {
     when: "2024",
     title: "All-India rank under 700, ISI Admission Test",
-    text: "Admitted to the Indian Statistical Institute, Kolkata for Statistical Data Science.",
+    text: "Admitted to study Statistical Data Science at the Indian Statistical Institute, Kolkata, an Institute of National Importance (INI).",
   },
 ];
 
