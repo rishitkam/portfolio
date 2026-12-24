@@ -19,6 +19,7 @@ export default function Bars({ bars }: { bars: NonNullable<Work["bars"]> }) {
           </li>
         ))}
       </ul>
+      {bars.note && <p className="note">{bars.note}</p>}
     </figure>
   );
 }

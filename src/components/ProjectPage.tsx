@@ -69,6 +69,14 @@ export default function ProjectPage({ w }: { w: Work }) {
         ))}
       </div>,
     ],
+    delivery: d.delivery && [
+      "From requirements to delivery",
+      <div key="d" className="prose">
+        {d.delivery.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </div>,
+    ],
     features: [
       "Features",
       <dl key="f" className="features" data-form={theme.features}>

@@ -7,6 +7,8 @@ export type Section = { title: string; text: string[]; code?: string };
 export type Detail = {
   badges: Badge[];
   overview: string[];
+  /** How the work was scoped, handed over and supported. */
+  delivery?: string[];
   features: Node[];
   /** Left to right. Nodes in the same stage run side by side. */
   flow: { stages: Node[][]; note?: string };
@@ -692,8 +694,13 @@ npm install && npm run dev`,
       { label: "accuracy", value: "95.0%", color: GREEN },
     ],
     overview: [
-      "A document pipeline that extracts 12 fields from Indian GST invoices, built during my internship at Shiv Nadar Foundation. Invoices hold confidential financial data, so the language models run locally and nothing is sent to a cloud LLM.",
-      "The design follows cost. Exact and cheap methods run first, a local model handles what they leave, and heavier tools run only for fields that are still unresolved. Accuracy rose from 27.7% in the first version to 95.0% in the last.",
+      "Invoice AI extracts 12 fields from Indian GST invoices and passes them to internal systems, where they fill in forms automatically. I was responsible for it end to end during my internship at Shiv Nadar Foundation, from gathering requirements to deployment and maintenance.",
+      "Invoices hold confidential financial data, so I used small, open-source language models that run on the organisation’s own machines, without a GPU. Nothing is sent to a cloud language model.",
+    ],
+    delivery: [
+      "I worked with several teams, including audit and backend development, to understand their requirements and the problems they needed solved.",
+      "Those teams work in different ways, so I built several input methods and each could use the one that was most convenient.",
+      "I delivered the complete product to its owners, made sure with them that it worked, and maintained it after deployment.",
     ],
     features: [
       ["12 structured fields", "Extracted from each invoice and returned by a FastAPI service."],
@@ -729,9 +736,16 @@ ABSENT        the document does not contain it
 UNAVAILABLE   a source it depends on could not be used`,
       },
       {
-        title: "What the cloud service adds",
+        title: "Compared with Azure Document Intelligence",
         text: [
-          "Azure Document Intelligence reads layout and text. It is not a language model and it is optional. With no cloud service at all, the pipeline still reaches 90.5% on the same invoices.",
+          "Azure Document Intelligence turns scanned pages into text very well. It is weaker on two questions that decide a GST invoice: which company is the seller, and which number is the taxable value. With the same rules and no language model, it reached 81.4%. Local models with no cloud service reached 90.5% on the same invoices.",
+          "The final pipeline gives each tool the work it does best. Azure reads difficult scans, a 7B model interprets the document, and checksums overrule both wherever a field can be verified. That combination reached 95.0%.",
+        ],
+      },
+      {
+        title: "Keeping the cost low",
+        text: [
+          "Exact, inexpensive methods run first and resolve what they can. One local model call handles the rest, with no usage fee. The paid service is called only when an important field is still missing, so much of its cost is avoided.",
         ],
       },
     ],

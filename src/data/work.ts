@@ -13,7 +13,7 @@ export type Work = {
   /** Research pages only. Projects are written up in details.ts. */
   body?: string[];
   results?: [string, string][];
-  bars?: { title: string; unit: string; items: Bar[] };
+  bars?: { title: string; unit: string; items: Bar[]; note?: string };
   images?: { src: string; alt: string; w: number; h: number }[];
   /** A recording, shown first on the page in place of the first image. */
   video?: { src: string; poster: string; w: number; h: number; label: string; note: string };
@@ -118,6 +118,27 @@ export const work: Work[] = [
     links: [],
   },
   {
+    slug: "invoice-ai",
+    kind: "project",
+    name: "Invoice AI",
+    year: "2026",
+    line: "Reads confidential GST invoices with small language models that run on-site.",
+    boast: "Deployed, with 95.0% accuracy",
+    bars: {
+      title: "Field accuracy on the same 20 invoices",
+      unit: "%",
+      items: [
+        { label: "Local models, Azure for scans", value: 95.0, ours: true },
+        { label: "Local models only", value: 90.5, ours: true },
+        { label: "Azure and rules only", value: 81.4 },
+        { label: "First version", value: 27.7 },
+      ],
+      note: "Azure is Azure Document Intelligence, Microsoft’s paid document service. The final pipeline calls it only for scans that the earlier steps cannot settle.",
+    },
+    team: "Shiv Nadar Foundation. The code is private.",
+    links: [],
+  },
+  {
     slug: "graphite",
     kind: "project",
     name: "Graphite",
@@ -214,26 +235,6 @@ export const work: Work[] = [
       { src: "/img/linden-call.webp", alt: "A booking arriving on the dashboard during a call", w: 1600, h: 900 },
     ],
     links: [{ label: "Code", href: "https://github.com/rishitkam/lindenclinic-voiceagent" }],
-  },
-  {
-    slug: "invoice-ai",
-    kind: "project",
-    name: "Invoice AI",
-    year: "2026",
-    line: "Extracts data from confidential GST invoices using local 7B models.",
-    boast: "Accuracy from 27.7% to 95.0%",
-    bars: {
-      title: "Field accuracy on the same 20 invoices",
-      unit: "%",
-      items: [
-        { label: "Final pipeline", value: 95.0, ours: true },
-        { label: "No cloud service at all", value: 90.5 },
-        { label: "Cloud service and rules only", value: 81.4 },
-        { label: "First version", value: 27.7 },
-      ],
-    },
-    team: "Shiv Nadar Foundation. The code is private.",
-    links: [],
   },
   {
     slug: "dhvani",

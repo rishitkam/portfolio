@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Fleet from "@/components/Fleet";
+import Bars from "@/components/Bars";
 import Dock from "@/components/Dock";
 import Entries, { type Entry } from "@/components/Entries";
 import Footer from "@/components/Footer";
@@ -11,6 +12,7 @@ import { internship } from "@/data/experience";
 import { bySlug, hrefFor, me, work } from "@/data/work";
 
 const foa = bySlug("foa")!;
+const invoice = bySlug("invoice-ai")!;
 const uav = bySlug("uav-oran")!;
 const recent = ["project-register", "linden", "graphite", "cyclops"].map((s) => bySlug(s)!);
 
@@ -75,6 +77,27 @@ export default function Home() {
                 The planned method is a reinforcement learning agent that reserves capacity in the next cell before the
                 drone arrives. The project was approved in October 2026 and is under way.
               </p>
+            </div>
+          </article>
+        </section>
+
+        <section>
+          <h2>Featured project</h2>
+          <article className="study feature">
+            <div className="study-fig"><Bars bars={invoice.bars!} /></div>
+            <div>
+              <h3><Link href={hrefFor(invoice)}>{invoice.name}</Link></h3>
+              <p>
+                An invoice processing system I designed, built and delivered end to end at Shiv Nadar Foundation. I
+                worked with several teams to understand their requirements, and gave them different ways to submit
+                invoices according to what suited them.
+              </p>
+              <p>
+                It runs on small local models, so confidential data is never sent to a cloud language model. On the
+                same 20 invoices, those models alone were more accurate than Azure’s paid document service with rules,
+                at a lower service cost.
+              </p>
+              <p className="links"><Link href={hrefFor(invoice)}>Read the project report</Link></p>
             </div>
           </article>
         </section>
