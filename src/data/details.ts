@@ -894,87 +894,105 @@ ENABLE_RERANKER=true ENABLE_QUERY_EXPANSION=true \\
 
   "smart-grid": {
     badges: [
-      { icon: "python", label: "Python", value: "3.11+" },
+      { icon: "python", label: "Python", value: "3.12" },
+      { label: "pandapower", value: "AC and DC", color: "#8a4b08" },
+      { label: "OR-Tools", color: "#1a73e8" },
       { icon: "langgraph", label: "LangGraph" },
-      { icon: "meta", label: "Llama 3.3", value: "70B" },
-      { label: "OR-Tools", value: "SCIP", color: "#1a73e8" },
+      { label: "gpt-oss-120b", value: "Groq", color: "#0d7a5f" },
       { icon: "scikitlearn", label: "scikit-learn" },
       { icon: "fastapi", label: "FastAPI" },
       { icon: "mongodb", label: "MongoDB" },
       { icon: "react", label: "React", value: "19" },
-      { icon: "tailwindcss", label: "Tailwind CSS" },
+      { icon: "typescript", label: "TypeScript" },
+      { label: "network", value: "1,960 lines", color: PURPLE },
     ],
     overview: [
-      "During a heatwave or a disaster, electricity demand can exceed supply, and operators must choose where to cut power. This system assesses the situation, computes three plans that cover the shortfall, and puts them in front of an operator.",
-      "Responsibility is split on purpose. Models judge risk, a solver does the arithmetic, and a person decides. The workflow stops until the operator responds, and no plan runs without approval.",
+      "When electricity runs short, operators must cut some load. Cutting enough megawatts is not enough: power reroutes, and one more line failure can overload the lines that are left.",
+      "This system replays recorded shortage days in India, builds load-shedding plans, and tests each one on a model of the country’s 400 kV and 765 kV network. A person approves or rejects the plan.",
+      "It began as a team hackathon project on simulated data. I rebuilt it with recorded grid data, a national network model, physical checks on every plan, new forecasts and a new dashboard.",
     ],
     features: [
-      ["Parallel analysis", "Grid health, demand and disaster agents run together with a machine learning model."],
-      ["Three plans", "Least disruption, industry first, or rotation across residential zones."],
-      ["Hard guarantees", "Each plan must cover the deficit, and protected zones such as hospitals are never options."],
-      ["Second opinion", "A random forest and an isolation forest rate the risk separately from the language model."],
-      ["Learns from operators", "Decisions are added to the training data and the classifier is retrained."],
-      ["Audit trail", "Grid states, analyses and decisions are stored in MongoDB."],
+      ["National network model", "1,960 lines, 101 transformers and 8 HVDC links, built from OpenStreetMap."],
+      ["Four plans", "Even share, industry first, protect homes, and strongest grid. Essential load is never offered for cutting."],
+      ["Failure testing", "Every line and transformer with an alternative path is failed in turn, for every plan."],
+      ["Outage scenarios", "Take out a plant or a line on the map and run the day again."],
+      ["Demand forecast", "Hourly national demand with an average error of 1.87%, against 2.70% for a simple baseline."],
+      ["Learns from operators", "The shortage model is refitted only on the operator’s own risk rating, never on its own predictions."],
     ],
     flow: {
       stages: [
-        [["Grid state", "Demand, supply, weather, zones"]],
+        [["Recorded day", "Demand, shortage, generation"]],
+        [["OR-Tools", "Four plans within line limits"]],
         [
-          ["LLM agents", "Health, demand, disaster"],
-          ["ML model", "Risk class and anomalies"],
-          ["Optimiser", "Three plans from SCIP"],
+          ["Failure test", "Each line and transformer in turn"],
+          ["pandapower", "DC and full AC power flow"],
+          ["Risk", "Forecast and four LLM agents"],
         ],
-        [["Priority agent", "Which zones to protect"]],
-        [["Risk fusion", "60% agents, 40% ML model"]],
         [["Operator", "Approves or rejects"]],
       ],
     },
     internals: [
       {
-        title: "The optimiser",
+        title: "Plans that respect the network",
         text: [
-          "Each zone is a yes or no variable. The solver must cut at least the deficit, protected zones are left out of the problem, and each plan changes only the cost of cutting different zones. Rotation adds a penalty when one zone carries much more than its share.",
+          "The optimiser chooses load cuts and plant changes together, using how much each one shifts the flow on every line. The strongest-grid plan also penalises overloads that would follow any single failure. Moving plants is priced below cutting homes, so extra safety never comes from cutting more homes.",
         ],
-        code: `minimise    sum(cost[z] * demand[z] * cut[z])
-subject to  sum(demand[z] * cut[z]) >= deficit
-            cut[z] in {0, 1},  z not protected
-cost[z]   = 1 for zones the plan prefers, 100 otherwise`,
+        code: `minimise    cost of cuts + cost of moving plants
+            + penalty where flow > rating
+            + penalty where flow after one failure > 1.2 * rating
+subject to  total cut >= shortfall
+            generation = remaining load`,
       },
       {
-        title: "A real pause",
+        title: "An independent check",
         text: [
-          "Approval uses a LangGraph interrupt with a checkpoint. Execution stops inside the graph, the state is kept, and the same run resumes when the operator’s decision arrives over a WebSocket.",
+          "The optimiser uses a linear approximation, so it does not mark its own work. pandapower solves every plan again. The two agree within 0.1 MW on every line, and the full AC power flow converged on all 60 test days.",
         ],
       },
       {
-        title: "When an agent fails",
+        title: "Agents that explain, and a person who decides",
         text: [
-          "Model calls time out after 15 seconds. Each agent has a rule-based fallback with low confidence, so one failure lowers the overall confidence without stopping the analysis. Disagreement between the language model and the classifier is flagged for the operator.",
+          "Four LLM agents assess grid health, demand, disaster risk and the zones to protect, in a LangGraph workflow. They explain the risk and do not choose the cuts. The run then pauses with its state saved until an operator approves or rejects a plan. If the models are unavailable, rule-based fallbacks take over and the console says so.",
         ],
+      },
+    ],
+    tables: [
+      {
+        title: "Forecasts on later data the models had not seen",
+        head: ["Measure", "Simple baseline", "Model"],
+        rows: [
+          ["Hourly demand, average error", "2.70%", "1.87%"],
+          ["Next-day shortage level, accuracy", "81.1%", "82.0%"],
+          ["High or critical days caught", "50%", "65%"],
+          ["High or critical alerts that were right", "50%", "46%"],
+        ],
+        best: [2, 2, 2, 1],
       },
     ],
     start: {
-      text: "Needs a Groq API key in backend/.env. MongoDB stores the history.",
-      code: `git clone https://github.com/Lowkirkinuely/smart-grid-system.git
-cd smart-grid-system/backend
-pip install fastapi uvicorn motor ortools langgraph groq \\
-  scikit-learn joblib httpx python-dotenv
-uvicorn main:app --reload
-
-# in a second terminal
+      text: "Needs Python 3.12, Node.js and a Groq API key. The data and trained models are included.",
+      code: `git clone https://github.com/rishitkam/smart-grid-system.git
 cd smart-grid-system/frontend
-npm install && npm run dev`,
+npm install && npm run build
+
+cd ../backend
+python3 -m venv venv
+venv/bin/pip install -r requirements.txt
+echo "GROQ_API_KEY=your_key" > .env
+venv/bin/python -m uvicorn main:app --port 8000`,
     },
     layout: [
+      ["backend/grid", "Network builder, optimiser, failure tests and pandapower checks"],
+      ["backend/ml", "Data download, features, training and the served model"],
       ["backend/ai_agents", "LangGraph workflow, agents and fallbacks"],
-      ["backend/optimizer.py", "The OR-Tools model"],
-      ["backend/ml/model.py", "Risk classifier and anomaly detector"],
-      ["Simulation", "Grid telemetry and weather"],
-      ["frontend", "Operator dashboard"],
+      ["backend/main.py", "FastAPI endpoints and the approval WebSocket"],
+      ["frontend", "React dashboard"],
     ],
     limits: [
-      "The classifier starts from 165 synthetic samples, so its early opinions carry little weight.",
-      "It has only run against simulated telemetry.",
+      "Real plant schedules are not public, so the starting dispatch is modelled. Operators may already do part of this, and the real gain could be smaller.",
+      "Line ratings and impedances are typical values for each voltage. Lines of 220 kV and below are not modelled.",
+      "The shortage forecast is only slightly better than assuming tomorrow will be like today, and it raises more false alarms.",
+      "It is a study tool built on open data and is not connected to a control room.",
     ],
   },
 

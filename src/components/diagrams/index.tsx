@@ -364,32 +364,41 @@ function RankLadder() {
   );
 }
 
-/* Smart grid: the workflow as states, with a real stop in the middle. */
-function States() {
+/* Smart grid: one line fails, its power reroutes, and another line overloads. */
+function Reroute() {
+  const bus: [number, number][] = [
+    [430, 90], [560, 60], [690, 100], [450, 230], [580, 200], [700, 240],
+  ];
+  const wires: [number, number][] = [
+    [0, 1], [0, 3], [1, 4], [2, 5], [3, 4], [4, 5],
+  ];
+  const wire = ([a, b]: [number, number]) => `M${bus[a].join(" ")}L${bus[b].join(" ")}`;
   return (
     <Sheet h={420}>
-      <circle className="hot" cx={40} cy={150} r={10} />
-      <Line d="M52 150H88" />
-      <rect className="lane" x={90} y={40} width={250} height={222} rx={14} />
-      <Text x={215} y={66} at="middle" strong>Analysing, in parallel</Text>
-      {["Grid health agent", "Demand agent", "Disaster agent", "ML risk model"].map((t, i) => (
-        <Box key={t} x={110} y={82 + i * 43} w={210} h={35} t={t} r={8} />
+      <Box x={30} y={60} w={220} t="Recorded day" s="demand, shortage, generation" />
+      <Line d="M140 116V200" />
+      <Box x={30} y={202} w={220} t="OR-Tools" s="four plans, same megawatts" />
+      <Line d="M250 230H338" />
+      <rect className="lane" x={340} y={20} width={420} height={280} rx={14} />
+      {wires.map((w) => (
+        <Line key={w.join()} d={wire(w)} plain soft />
       ))}
-      <Line d="M340 150H388" />
-      <Box x={390} y={122} w={150} t="Prioritise" s="zones to protect" r={14} />
-      <Line d="M540 150H588" />
-      <Box x={590} y={122} w={150} t="Fuse risk" s="60% agents, 40% ML" r={14} />
-      <Line d="M740 150H800" />
-      <rect className="node" x={796} y={92} width={274} height={116} rx={20} />
-      <Box x={804} y={100} w={258} h={100} t="PAUSED" s="waiting for the operator" kind="solid" r={14} />
-      <Line d="M880 208V300" />
-      <Line d="M990 208V300" />
-      <Text x={870} y={260} at="end">approve</Text>
-      <Text x={1000} y={260}>reject</Text>
-      <Box x={804} y={302} w={266} t="Logged" s="decision kept for retraining" r={14} />
-      <Box x={390} y={302} w={350} t="OR-Tools solver" s="three plans that each cover the deficit" r={14} />
-      <Line d="M665 302C665 236 740 236 794 186" />
-      <Text x={90} y={394}>The solver runs beside the agents. No plan is carried out without a person.</Text>
+      <path className="stop" d={wire([1, 4])} style={{ strokeWidth: 7 }} />
+      <Line d={wire([1, 2])} plain dash />
+      <path className="stop" d="M617 72L633 88M633 72L617 88" />
+      {bus.map(([x, y]) => (
+        <circle key={`${x} ${y}`} className="hot" cx={x} cy={y} r={9} />
+      ))}
+      <Text x={650} y={66}>fails</Text>
+      <Text x={584} y={146}>overloads</Text>
+      <Text x={550} y={282} at="middle" strong>Fail every line and transformer in turn</Text>
+      <Line d="M760 88H838" />
+      <Box x={840} y={60} w={230} t="pandapower" s="solves each plan again" />
+      <Line d="M955 116V200" />
+      <Box x={840} y={202} w={230} h={76} t="Operator" s="approves or rejects" kind="solid" />
+      <Box x={340} y={340} w={420} t="Risk assessment" s="shortage forecast and four LLM agents" />
+      <Line d="M140 258V368H338" />
+      <Line d="M760 368H955V280" />
     </Sheet>
   );
 }
@@ -554,7 +563,7 @@ export const diagrams: Record<string, () => ReactNode> = {
   "invoice-ai": Cascade,
   "enterprise-rag": AccessMatrix,
   "shl-recommender": RankLadder,
-  "smart-grid": States,
+  "smart-grid": Reroute,
   "deadlock-gnn": Allocation,
   synapse: Schema,
   "policy-analyzer": FanOut,

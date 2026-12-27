@@ -160,6 +160,29 @@ export const work: Work[] = [
     links: [{ label: "Code", href: "https://github.com/rishitkam/graphite" }],
   },
   {
+    slug: "smart-grid",
+    kind: "project",
+    name: "Power Grid Manager",
+    year: "2026",
+    line: "Plans power cuts that India’s transmission network can survive.",
+    boast: "Unsafe failures down from 26.8 to 4.9 a day",
+    bars: {
+      title: "Unsafe single failures per day, average over 60 recorded days",
+      unit: "",
+      items: [
+        { label: "Even cuts", value: 26.8 },
+        { label: "Strongest-grid plan", value: 4.9, ours: true },
+      ],
+      note: "Lower is better. An unsafe failure is one line or transformer whose loss would push another past 120% of its rating. Both plans cut the same number of megawatts, and the second also moves generation between plants.",
+    },
+    images: [
+      { src: "/img/grid-console.webp", alt: "The console, with line loading across India and four plans to compare", w: 1280, h: 800 },
+      { src: "/img/grid-evidence.webp", alt: "The evidence page, with unsafe failures for each tested day", w: 1280, h: 800 },
+    ],
+    team: "Began as a team hackathon project. I rebuilt it on real grid data.",
+    links: [{ label: "Code", href: "https://github.com/rishitkam/smart-grid-system" }],
+  },
+  {
     slug: "cyclops",
     kind: "project",
     name: "Cyclops",
@@ -267,16 +290,6 @@ export const work: Work[] = [
     ],
     team: "Team project",
     links: [{ label: "Code", href: "https://github.com/rishitkam/Learning-Path-FInder" }],
-  },
-  {
-    slug: "smart-grid",
-    kind: "project",
-    name: "Power Grid Manager",
-    year: "2026",
-    line: "Plans power cuts during shortages, with operator approval on every plan.",
-    boast: "4 AI agents, 3 solver-checked plans",
-    team: "Team project",
-    links: [{ label: "Code", href: "https://github.com/Lowkirkinuely/smart-grid-system" }],
   },
   {
     slug: "enterprise-rag",

@@ -87,8 +87,8 @@ export const themes: Record<string, Theme> = {
   },
   "smart-grid": {
     font: barlow.variable, tint: "#fffae7", accent: "#735600", label: 16, features: "grid",
-    caption: "The workflow stops inside the graph and stays there until an operator answers.",
-    order: ["overview", "internals", "features", "limits", "start", "layout"],
+    caption: "When one line fails, its power moves to others. Each plan is tested against every single failure before an operator sees it.",
+    order: ["overview", "results", "internals", "features", "screenshots", "limits", "start", "layout"],
   },
   "deadlock-gnn": {
     font: chivo.variable, tint: "#f0f3f5", accent: "#3b5375", label: 15, features: "ledger",
