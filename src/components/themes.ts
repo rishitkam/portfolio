@@ -57,7 +57,7 @@ export const themes: Record<string, Theme> = {
   },
   graphite: {
     font: jetbrains.variable, tint: "#f3f4f5", accent: "#3a3e43", label: 14, features: "ledger",
-    caption: "A real case from the evaluation: an alert with a risk score of 0.05 led to one device used by 20 customers.",
+    caption: "The trained model settles clear alerts, the agent investigates the rest, and possible fraud rings go to a person.",
     order: ["overview", "results", "internals", "features", "limits", "start", "layout"],
   },
   cyclops: {

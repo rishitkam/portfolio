@@ -409,92 +409,117 @@ python3 -m venv .venv
       { icon: "python", label: "Python" },
       { label: "TigerGraph", value: "4.2", color: "#e0690a" },
       { label: "GSQL", color: "#b8480f" },
+      { label: "LightGBM", color: "#2f6f3e" },
+      { icon: "scikitlearn", label: "scikit-learn" },
       { label: "gpt-oss-120b", value: "Groq", color: "#0d7a5f" },
       { icon: "fastapi", label: "FastAPI" },
       { icon: "docker", label: "Docker" },
       { label: "graph", value: "2.4M vertices and edges", color: PURPLE },
     ],
     overview: [
-      "Graphite is a fraud investigator built on a graph database. It takes an alert, follows connections between cards, devices and past cases, tests the innocent explanation, and proposes what the bank should do. Finished cases are written back to the graph for later investigations to find.",
-      "The model never decides an action. It gathers evidence and makes a proposal, and a deterministic policy engine applies the bank’s ten rules. Instructions hidden in a merchant name have nothing to act on.",
-      "Much of the work went into measuring it fairly. The obvious way to evaluate this data leaks the answer in several places, and each leak had to be closed first.",
+      "Graphite investigates card fraud on a graph of customers, cards, devices and past cases. A model trained on that graph scores each alert and settles the clear ones. An AI agent investigates the rest, and a deterministic policy engine applies the bank’s ten rules.",
+      "This is the second version. The first asked a language model how likely fraud was, and it did worse than the graph memory it was reading. The new version keeps the language model out of the probability: it reports findings, and those can move the score only by a limited amount.",
+      "The data is 590,742 real, anonymised card transactions. The model was tuned on September and tested on October, which it had never seen.",
     ],
     features: [
-      ["Graph tools for the agent", "Card activity, card baseline, neighbours by device, customer overview and structural precedent, written in GSQL."],
-      ["Situation memory", "Each closed case stores a vector of how the graph looked at alert time, searched inside TigerGraph."],
+      ["Evidence model", "Gradient boosted trees on graph context, which also name the likely fraud method."],
+      ["Gate", "Conformal prediction with a separate error limit for fraud and for honest customers. It settled 74% of October alerts without a language model."],
+      ["Investigator", "An LLM with graph tools that looks for what the model cannot see, and reports findings with their sources."],
+      ["Ring check", "Looks for a device shared by many customers and sends possible rings to a person."],
       ["Deterministic policy", "Rules R1 to R10 choose the actions and approval routes, with tests against the rule text."],
-      ["Time-safe queries", "Every query takes an as-of time and an exclusion list, so the future cannot leak in."],
-      ["Knows when to stop", "It asks for more evidence when the case is not clear enough to act on."],
-      ["Finds undocumented patterns", "One case exposed a device used across 20 customers behind an alert with a risk score of 0.05."],
+      ["Time-safe queries", "Every graph query takes an as-of time, so the future cannot leak into a case."],
     ],
     flow: {
       stages: [
         [["Alert", "Score, complaint or analyst request"]],
-        [["Agent", "Chooses tools and follows leads"]],
         [
-          ["Graph queries", "Neighbours, baselines, precedent"],
-          ["Vector index", "Similar past situations"],
+          ["Evidence model", "Boosted trees on graph context"],
+          ["Ring check", "Who else used the device"],
         ],
-        [["Policy engine", "Rules R1 to R10, no model"]],
-        [["Case file", "Actions, approvals, written back"]],
+        [["Gate", "Settles the clear alerts"]],
+        [["Investigator", "Unclear alerts and disputes, findings only"]],
+        [
+          ["Policy engine", "Rules R1 to R10, no model"],
+          ["A person", "Possible rings and strong disagreement"],
+        ],
       ],
     },
     internals: [
       {
+        title: "Findings, not a probability",
+        text: [
+          "The investigator says which way each finding points, how strong it is, and whether the model had already counted it. New findings shift the odds by a weight learned from past alerts, with a cap. If the investigator adds nothing, the weight falls to zero and the model decides alone.",
+        ],
+        code: `log-odds(final) = log-odds(model) + trust * net evidence
+shift is capped at 1.5, at most 0.50 to 0.82`,
+      },
+      {
+        title: "Rings the model cannot see",
+        text: [
+          "One alert had a risk score of 0.05. One step through the graph showed that its device had been used by 20 different customers in 30 days, each time behind an anonymous proxy. The trained model gives that transaction a 4% chance of fraud, so a separate check on the device sends cases like it to a person.",
+        ],
+      },
+      {
         title: "Closing the evaluation leaks",
         text: [
-          "In the bank’s closed cases, every confirmed fraud began with a customer report and every false alarm with a model score, so passing the trigger type through gives 100% accuracy for free. Evaluation alerts therefore use a neutral trigger.",
-          "Legitimate transactions had only been investigated when their score was high, so each cleared case is paired with a fraud case within 0.01 of the same score. Fraud cases were also opened much later than false alarms, so every case is investigated exactly six hours after the transaction.",
+          "In the bank’s closed cases, every confirmed fraud began with a customer report and every false alarm with a model score, so passing the trigger type through gives 100% accuracy for free. The first version’s evaluation removed that signal, matched fraud and cleared cases by risk score, and investigated each one exactly six hours after the transaction.",
+          "The second version is split strictly by time. Features, settings and the gate were fixed on September before October was scored.",
         ],
       },
       {
-        title: "Why graph memory wins",
+        title: "Tested and not adopted",
         text: [
-          "Once risk scores are matched, notes that read alike do not describe situations that are alike, and plain retrieval falls below chance. Asking how the most similar past situations ended, with no language model, gives the strongest result. The model’s contribution is to explain the case, name the pattern and propose an action.",
-        ],
-      },
-      {
-        title: "A fair comparison",
-        text: [
-          "All tiers share one prompt, one output format, one model and one policy engine. Only retrieval and agency change, so a difference in score can be attributed to them. Changes were made on a separate development split, and the held-out set was run once.",
+          "TabICLv2, a 2026 foundation model for tables, was compared with the trained trees on 5,064 September alerts. Alone it scored an AUC of 0.931 against 0.949. Averaged with the current model it reached 0.953, too small a gain to rule out luck, so it was left out.",
         ],
       },
     ],
     tables: [
       {
-        title: "168 held-out cases",
-        head: ["Metric", "Memory only", "RAG", "GraphRAG", "Agent"],
+        title: "Both versions on the same 100 October alerts",
+        head: ["Metric", "First version", "Graphite 2"],
         rows: [
-          ["Accuracy", "85.7%", "44.0%", "73.8%", "75.6%"],
-          ["AUC", "0.919", "0.433", "0.805", "0.852"],
-          ["Brier score, lower is better", "0.109", "0.341", "0.179", "0.158"],
-          ["Pattern named correctly", "n/a", "8.0%", "44.3%", "51.1%"],
-          ["Tokens per case", "0", "1,296", "2,679", "4,818"],
+          ["Accuracy", "58%", "87%"],
+          ["AUC", "0.746", "0.957"],
+          ["Fraud caught", "72%", "92%"],
+          ["Fraud method named", "48%", "80%"],
+          ["Tokens per alert", "4,571", "1,632"],
         ],
-        best: [1, 1, 1, 4, 1],
+        strong: 2,
+      },
+      {
+        title: "All 100,420 October transactions",
+        head: ["Metric", "Bank’s score", "Transaction only", "With the graph"],
+        rows: [
+          ["AUC", "0.866", "0.924", "0.946"],
+          ["Average precision", "0.252", "0.523", "0.613"],
+          ["Reviewed to catch 80% of fraud", "24.5%", "12.9%", "8.5%"],
+        ],
+        strong: 3,
       },
     ],
     start: {
-      text: "Needs Docker, a Groq API key and the challenge dataset in data/.",
+      text: "Runs without a database: graph queries are answered from the load files. Needs a Groq API key and the challenge dataset in data/. On macOS, install libomp with Homebrew first.",
       code: `git clone https://github.com/rishitkam/graphite.git
 cd graphite
-docker compose up -d
 python3 -m venv .venv && .venv/bin/pip install -e .
 cp .env.example .env
 .venv/bin/python scripts/prepare_load.py
-./scripts/rebuild_graph.sh
-.venv/bin/uvicorn graphite.ui.app:app --port 8765`,
+.venv/bin/python scripts/train_evidence_model.py releases
+GRAPHITE_TRANSPORT=local .venv/bin/uvicorn graphite.ui.app:app --port 8766`,
     },
     layout: [
-      ["gsql", "Schema, loading jobs, queries and vector setup"],
-      ["src/graphite/pipelines", "The three tiers being compared"],
+      ["src/graphite/ml", "Features, evidence model, gate and trust"],
+      ["src/graphite/pipelines", "The investigator, and the first version’s three pipelines"],
+      ["src/graphite/rings.py", "The ring check that sends a case to a person"],
       ["src/graphite/policy.py", "Policy rules R1 to R10"],
-      ["src/graphite/situation.py", "The vector behind case memory"],
-      ["DECISIONS.md", "Every decision, including the evaluation traps"],
+      ["gsql", "Schema, loading jobs, queries and vector setup"],
+      ["eval/RESULTS_v2.md", "Full results, including what did not work"],
+      ["docs/RESEARCH.md", "The papers behind each part"],
     ],
     limits: [
-      "On accuracy alone, asking the graph how similar cases ended (85.7%) beats the full agent (75.6%). The agent is better at naming the pattern and explaining the case.",
-      "The gap between the agent and GraphRAG is about three cases out of 168, which is too small to call a win.",
+      "Nearly all of the gain comes from the trained model. The language model moved accuracy by one point, which is within noise. Its value is the written findings on alerts the model cannot settle.",
+      "The gate aimed for at most 5% errors per class. In October it held for fraud (2.2%) but not for honest customers (13.6%), because the data drifted and the latest labels are missing.",
+      "The model relies on the bank’s own risk score, which was made for the challenge. Without it, October AUC is 0.852.",
     ],
   },
 

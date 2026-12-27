@@ -146,37 +146,45 @@ function Tracks() {
   );
 }
 
-/* Graphite: the low-score alert that led to a device shared by 20 customers. */
-function EgoNetwork() {
-  const cx = 500;
-  const cy = 200;
+/* Graphite: a trained model settles clear alerts, and a device shared by 20 customers goes to a person. */
+function Triage() {
+  const cx = 145;
+  const cy = 322;
   const spokes = Array.from({ length: 20 }, (_, i) => {
     const a = (i / 20) * 2 * Math.PI + Math.PI / 20;
-    return [cx + Math.cos(a) * 150, cy + Math.sin(a) * 150].map((n) => Math.round(n * 10) / 10);
+    return [cx + Math.cos(a) * 92, cy + Math.sin(a) * 92].map((n) => Math.round(n * 10) / 10);
   });
   return (
-    <Sheet h={446}>
+    <Sheet h={468}>
+      <Box x={50} y={30} w={190} t="Alert" s="card, customer, device" />
+      <Line d="M240 58H298" />
+      <Box x={300} y={30} w={230} t="Evidence model" s="trees on graph context" />
+      <Line d="M530 58H588" />
+      <Box x={590} y={30} w={170} t="Gate" s="is it clear?" />
+      <Line d="M760 58H838" />
+      <Text x={799} y={46} at="middle">clear</Text>
+      <Box x={840} y={30} w={230} t="Policy engine" s="rules R1 to R10" kind="solid" />
+      <Line d="M675 86V156" dash />
+      <Text x={687} y={126}>unclear</Text>
+      <Box x={560} y={158} w={230} t="Investigator" s="LLM, findings only" />
+      <Line d="M790 186H955V88" />
+      <Text x={967} y={150}>capped shift</Text>
+      <Line d="M145 86V210" />
+      <Text x={157} y={152}>ring check</Text>
       {spokes.map(([x, y]) => (
         <g key={`${x} ${y}`}>
           <Line d={`M${cx} ${cy}L${x} ${y}`} plain soft />
-          <circle className="node" cx={x} cy={y} r={11} />
+          <circle className="node" cx={x} cy={y} r={8} />
         </g>
       ))}
-      <Line d="M230 200H452" />
-      <circle className="hot" cx={cx} cy={cy} r={46} />
+      <circle className="hot" cx={cx} cy={cy} r={38} />
       <text className="t on" x={cx} y={cy + 5}>Device</text>
-      <Box x={30} y={60} w={200} t="Alert" s="risk score 0.05" />
-      <Line d="M130 116V170" />
-      <Box x={30} y={172} w={200} t="Transaction" s="made by one card" />
-      <Text x={cx} y={390} at="middle">20 customers behind one device</Text>
-      <Line d="M664 200H710V88H758" />
-      <Box x={760} y={60} w={310} t="Agent" s="gathers evidence, proposes" />
-      <Box x={760} y={172} w={310} t="Policy engine" s="rules R1 to R10, no model" kind="solid" />
-      <Box x={760} y={284} w={310} t="Case file" s="actions and approvals" />
-      <Line d="M915 116V170" />
-      <Line d="M915 228V282" />
-      <Line d="M915 340V412H130V230" dash />
-      <Text x={522} y={434} at="middle">written back to the graph</Text>
+      <Text x={cx} y={450} at="middle">20 customers, one device</Text>
+      <Line d="M255 322H838" />
+      <Text x={400} y={310} at="middle">possible ring</Text>
+      <Line d="M675 214V262H955V292" dash />
+      <Text x={815} y={250} at="middle">strong disagreement</Text>
+      <Box x={840} y={294} w={230} t="A person" s="makes the decision" kind="solid" />
     </Sheet>
   );
 }
@@ -540,7 +548,7 @@ export const diagrams: Record<string, () => ReactNode> = {
   linden: Latency,
   phonesense: Bipartite,
   dhvani: Tracks,
-  graphite: EgoNetwork,
+  graphite: Triage,
   cyclops: Packets,
   alma: Swimlanes,
   "invoice-ai": Cascade,
