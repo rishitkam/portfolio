@@ -198,7 +198,7 @@ export const work: Work[] = [
     ],
     images: [{ src: "/img/cyclops.webp", alt: "Cyclops monitoring console with observed and inferred traffic", w: 1600, h: 1000 }],
     team: "Team project. I built the detection engine.",
-    links: [{ label: "Code", href: "https://github.com/Pranav4012/-CYCLOPS" }],
+    links: [{ label: "Code", href: "https://github.com/rishitkam/CYCLOPS" }],
   },
   {
     slug: "project-register",

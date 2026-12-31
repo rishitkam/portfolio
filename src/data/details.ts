@@ -599,8 +599,8 @@ GRAPHITE_TRANSPORT=local .venv/bin/uvicorn graphite.ui.app:app --port 8766`,
     ],
     start: {
       text: "The engine needs only NumPy. The demo generates traffic, prints ranked alerts, then tampers with one to show the check.",
-      code: `git clone https://github.com/Pranav4012/-CYCLOPS.git
-cd ./-CYCLOPS/reference-impl
+      code: `git clone https://github.com/rishitkam/CYCLOPS.git
+cd CYCLOPS/reference-impl
 pip install -r requirements.txt
 python3 demo.py
 
