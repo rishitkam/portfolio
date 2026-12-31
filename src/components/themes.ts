@@ -63,7 +63,7 @@ export const themes: Record<string, Theme> = {
   cyclops: {
     font: martian.variable, tint: "#eff4fc", accent: "#1b3a6b", label: 12, features: "runin",
     caption: "Only one direction reaches the monitor. Acknowledgements in that direction reveal how much was sent in the other.",
-    order: ["overview", "results", "features", "internals", "limits", "start", "layout"],
+    order: ["overview", "results", "features", "internals", "screenshots", "limits", "start", "layout"],
   },
   alma: {
     font: lexend.variable, tint: "#fff5ef", accent: "#a33d12", label: 14.5, features: "glossary",

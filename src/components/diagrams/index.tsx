@@ -216,7 +216,7 @@ function Packets() {
       ))}
       <Box x={810} y={64} w={260} t="ACK n is visible" s="it counts bytes received" />
       <Line d="M940 120V170" />
-      <Box x={810} y={172} w={260} t="Hidden bytes" s="median error 4.3%" kind="solid" />
+      <Box x={810} y={172} w={260} t="Hidden bytes" s="91% within 10%" kind="solid" />
       <Line d="M940 228V278" />
       <Box x={810} y={280} w={260} t="Threat, with a range" s="wider if inferred" />
       <Line d="M702 308H756V92H808" />

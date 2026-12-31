@@ -525,100 +525,107 @@ GRAPHITE_TRANSPORT=local .venv/bin/uvicorn graphite.ui.app:app --port 8766`,
 
   cyclops: {
     badges: [
-      { icon: "python", label: "Python" },
+      { icon: "python", label: "Python", value: "3.11+" },
       { icon: "numpy", label: "NumPy" },
       { icon: "fastapi", label: "FastAPI" },
       { icon: "docker", label: "Docker" },
       { icon: "wireshark", label: "PCAP" },
-      { label: "real captures", value: "8 of 8", color: GREEN },
-      { label: "macro F1", value: "0.967", color: PURPLE },
-      { label: "tests", value: "161", color: GREEN },
+      { label: "NetFlow", value: "v5, v9, IPFIX, sFlow", color: "#8a4b08" },
+      { label: "attack captures", value: "8 of 8", color: GREEN },
+      { label: "malware families tested", value: "62", color: PURPLE },
+      { label: "tests passing", value: "271", color: GREEN },
     ],
     overview: [
       "Power plants, defence sites and other critical networks are often watched through a data diode, a device that lets traffic flow out to a monitor and nothing back in. That keeps the network safe, but the monitor may hear only one side of each conversation. Most attack detectors need both sides.",
-      "Cyclops works out the missing side. Every TCP connection keeps confirming how much data it has received, so the visible half reveals how much the hidden half sent. It then looks for attacks in the timing, volume and names in the traffic. Malware that contacts its controller at regular intervals still stands out when the content is encrypted.",
-      "We built it for Smart India Hackathon 2026.",
+      "Cyclops works out the missing side. Every TCP connection keeps confirming how much data it has received, so the visible half reveals how much the hidden half sent. It then looks for attacks in the timing, volume and names in the traffic, without decrypting anything.",
+      "It runs on saved captures, a live network interface or flow records from a router, and it says what it could not see. We built it for Smart India Hackathon 2026.",
     ],
     features: [
-      ["Return traffic reconstruction", "Cumulative acknowledgements and timestamp echoes recover hidden bytes to within 4.3% (median)."],
-      ["Beacon detection", "A periodogram over connection times finds malware that contacts its controller at regular intervals, even with some random delay."],
-      ["Generated domains", "A neural network recognises domain names invented by malware. It learned from 25 real malware families."],
-      ["Floods and slow attacks", "SYN and UDP floods, reflection and Slowloris, measured over the busiest 10 seconds so a short burst cannot hide in a long capture."],
-      ["Port scans", "One machine trying many ports or many hosts, including slow scans."],
-      ["Data theft", "Compares what was sent out with what the other side acknowledged sending back. Without that evidence, it raises no alert."],
-      ["Capture formats", "Reads .pcap and .pcapng, the Wireshark default, over IPv4 and IPv6."],
-      ["Calibrated confidence", "Conformal prediction. The range widens when the evidence was inferred."],
-      ["Tamper-evident evidence", "Alerts are sealed with hashes of the actual packets in a Merkle tree and hash chain. Changing one byte identifies the block."],
+      ["Return traffic reconstruction", "Works out how much the hidden side sent, with a range that held the truth 92 to 94% of the time on days it had not seen."],
+      ["Malware calling home", "Finds machines that contact a server on a schedule, even with random delays or over one connection kept open for days."],
+      ["Malware inside encrypted traffic", "Uses the opening TLS message (JA3 and JA4 fingerprints), sizes and timing. Nothing is decrypted."],
+      ["Machine-made domains", "A neural network trained on 25 malware families, followed by a test of whether chance alone explains the odd names."],
+      ["Floods, scans and data theft", "Also covers reflected floods, Slowloris and data hidden in DNS lookups."],
+      ["Where to look first", "Ranks machines by how infected they act, using a random forest trained on 57 malware families. The ranking never raises an alarm."],
+      ["Blind-spot meter", "Shows which questions the traffic could not answer, and why."],
+      ["Tamper-evident record", "Alerts go into a signed hash chain. Anyone can scan a code with a phone and later check that nothing was edited."],
     ],
     flow: {
       stages: [
-        [["Capture", "PCAP, one direction only"]],
-        [["Half-flow assembly", "Return bytes, liveness, vantage"]],
+        [["Traffic", "Captures, live link, flow records"]],
+        [["One-sided flows", "Hidden bytes, with a range"]],
         [
-          ["Timing", "Beacons"],
-          ["DNS", "Tunnels, generated domains"],
+          ["Timing", "Calls on a schedule"],
+          ["Names and TLS", "Domains, tunnels, fingerprints"],
           ["Volume", "Floods, scans, data theft"],
         ],
-        [["Calibration", "Conformal confidence"]],
-        [["Evidence ledger", "Merkle tree, hash chain"]],
+        [["Alerts and ranking", "Loud, quiet, look first"]],
+        [["Signed record", "Hash chain, phone check"]],
       ],
     },
     internals: [
       {
-        title: "Spoofed flood or slow network?",
+        title: "Loud alerts are rare on purpose",
         text: [
-          "With one direction visible, a half-open connection flood and ordinary asymmetric routing look the same. Cyclops looks for proof that the other side answered: echoed timestamps, retransmission back-off, and the third packet of the handshake. This separated spoofed floods from busy legitimate traffic in every test scenario.",
+          "A program that contacts a server every minute could be malware or a weather widget. Regular timing alone stays a quiet note until something else points the same way. On 111 hours of real university traffic this left 24 loud alerts on unlabelled machines, and none on machines known to be clean.",
         ],
       },
       {
-        title: "Long captures",
+        title: "Tests that stayed sealed",
         text: [
-          "Streaming mode holds one window of flows in memory at a time, with a light global pass over timestamps so that slow beacons split across windows are still found. Sequence numbers that wrap around at 32 bits are handled explicitly.",
+          "Half of the malware families and four of the 13 campus days were set aside and scored only at the end. The rule for ranking machines was committed before those four days were opened. On them, the infected machine landed in the top 0.1% of the list on average. A simple count of unanswered calls did slightly better on those four days, and the published results say so.",
         ],
       },
       {
-        title: "What real traffic taught us",
+        title: "What it costs to hide",
         text: [
-          "Running on public attack captures exposed five bugs that synthetic traffic had hidden, including a quadratic slowdown on busy DNS and a false alarm on ordinary resolver traffic. On a Cobalt Strike capture it recovered the 120-second beacon interval. A capture now passes only if every expected threat in it is found. Continuous integration now fails if F1, false alarms or domain AUC get worse.",
+          "Any detector can be avoided by going slowly, so we measured how slowly. Scanning 1,000 ports unseen takes 6.7 hours instead of 1.7 minutes. Stealing 1 GB takes 20.8 hours instead of 10 minutes.",
         ],
       },
     ],
     tables: [
       {
-        title: "Threat detection",
+        title: "Detection results",
         head: ["Test", "Result"],
         rows: [
+          ["Campus days with an infected machine caught loudly", "11 of 13"],
+          ["Public attack captures named correctly", "8 of 8"],
+          ["Unseen malware families noticed", "23 of 28"],
+          ["Unseen malware families with a loud alert", "7 of 28"],
+          ["Alerts in 25.6 hours of clean traffic", "0"],
           ["Macro F1, 7 threat classes, simulated traffic", "0.967"],
-          ["Recall on obvious and stealthy attacks", "100% and 90%"],
-          ["False alarms across 90 benign scenarios", "0"],
-          ["Generated domains, held-out AUC", "0.970"],
-          ["Real attack captures detected", "8 of 8"],
         ],
         strong: 1,
+        note: "Campus traffic is CTU-13, 291 million packets, with one direction kept.",
       },
     ],
     start: {
-      text: "The engine needs only NumPy. The demo generates traffic, prints ranked alerts, then tampers with one to show the check.",
+      text: "Needs Python 3.11 or newer. The repository includes 15 minutes of real campus traffic with one infected machine to find.",
       code: `git clone https://github.com/rishitkam/CYCLOPS.git
-cd CYCLOPS/reference-impl
-pip install -r requirements.txt
-python3 demo.py
+cd CYCLOPS
+pip install -e ".[console]"
+python demo.py
 
-# run it on your own capture
-python3 -m halfsight.ingest your_capture.pcapng`,
+# find the infected machine
+cyclops scan pcaps/real/campus-one-infected.pcap
+
+# open the console at http://localhost:8000
+cyclops serve`,
     },
     layout: [
-      ["reference-impl/halfsight", "The detection engine"],
-      ["reference-impl/halfsight/halfflow.py", "Return traffic reconstruction"],
-      ["reference-impl/halfsight/detectors", "Beacons, DNS, floods, port scans and data theft"],
-      ["reference-impl/eval", "Evaluation, training and real captures"],
-      ["reference-impl/backend", "FastAPI service behind the console"],
+      ["halfsight", "The engine and command line"],
+      ["halfsight/detectors", "Floods, scans, schedules, TLS, DNS and domains"],
+      ["halfsight/evidence", "Signing keys and the hash chain"],
+      ["backend", "FastAPI service behind the console"],
+      ["frontend", "The console, with no outside libraries"],
+      ["eval", "Every test and its measured results"],
     ],
     limits: [
-      "This is a reference engine built for clarity. It does not run at line rate.",
-      "Port scan and data theft detection has only been tested on simulated traffic. A cloud backup or an internal security scanner can trigger it.",
-      "Encrypted DNS hides domain names, so only the timing checks still work there. With 15 check-ins, beacons with more than about 20% random delay are missed.",
-      "Domains generated from dictionary words are harder and need correlation across hosts.",
+      "It has not run on a real data diode yet, only on captures with one direction removed, live interfaces and flow records.",
+      "The campus recordings are from 2011, and the newer malware was mostly run in a lab.",
+      "QUIC and encrypted DNS hide what several detectors need. The console says so when this happens.",
+      "BitTorrent can be mistaken for a scan. It probably explains 8 of the 24 loud alerts on unlabelled machines.",
+      "It handles 55,000 to 90,000 packets a second on one laptop core. Faster links need flow records or sampling.",
     ],
   },
 
